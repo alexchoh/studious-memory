@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League Review — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Archivo+Narrow:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  weekly sports magazine, confident but readable
+   IDEA   the Monday-morning league review: a front page with one lead story
+   PICTURE the in-form captain's photo on a purple field beside the lead headline
+   COLOUR white paper, near-black ink, deep purple #37003c fields, electric green #00e57a for winners
+   TYPE   Archivo Narrow headlines, Archivo labels, Source Serif body copy
+   LAYOUT masthead; lead story + photo; standings | results; tips; race chart; news grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#141216,#f2eff4);--muted:light-dark(#5f5a66,#a9a2b1);--rule:light-dark(#e4e0e8,#2c2731);--purple:#37003c;--green:#00e57a;--grid:light-dark(#ece9ef,#2a2530);--panel:light-dark(#f6f4f8,#1b181e);--c1:#37003c;--c2:#e90052;--c3:#04a6d8;--c4:#f2a900;--c5:#7a7480}
+:root[data-theme=dark]{--c1:#c77dff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--c1:#c77dff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mast{border-bottom:3px solid var(--ink)}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:18px 12px}
+.mast h1{font:700 clamp(30px,4.6vw,48px)/1 "Archivo Narrow",sans-serif;margin:0;letter-spacing:-.01em}
+.mast .dl{font:500 15px/1.3 Archivo,sans-serif;color:var(--muted)}
+.mast .dl b{color:var(--ink)}
+.cd{display:inline-flex;gap:6px;margin-left:8px}
+.cd-part b{font:600 17px Archivo,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.cd-part i{font-style:normal;font-size:13px;margin-left:1px}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin-top:28px;background:var(--purple);color:#fff}
+.lead-text{padding:clamp(24px,4vw,48px)}
+.lead-text .kick{font:600 15px Archivo,sans-serif;color:var(--green);margin:0 0 12px}
+.lead-text h2{font:700 clamp(34px,5vw,56px)/1.02 "Archivo Narrow",sans-serif;margin:0 0 16px;text-wrap:balance;letter-spacing:-.01em}
+.lead-text p{margin:0 0 12px;max-width:60ch;color:#e9dcea}
+.lead-figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px;font-family:Archivo,sans-serif}
+.lead-figs div{display:grid}.lead-figs b{font-size:34px;line-height:1.1}.lead-figs span{font-size:14px;color:#cdb6d0}
+.lead-pic{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;min-height:320px;background:radial-gradient(circle at 50% 70%,#5b0d63 0,#37003c 70%)}
+.lead-pic .hero-photo{width:min(78%,320px);height:auto;display:block;position:relative}
+.lead-pic .noimg{font:800 140px "Archivo Narrow",sans-serif;color:#ffffff38;background:none;width:auto;height:auto;margin:auto;align-self:center}
+.lead-pic .tag{position:absolute;left:16px;bottom:16px;background:var(--green);color:#0b0b0b;font:600 14px Archivo,sans-serif;padding:6px 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:40px}
+h3{font:700 26px/1.1 "Archivo Narrow",sans-serif;margin:0 0 4px;letter-spacing:-.005em}
+.sub{font:400 15px Archivo,sans-serif;color:var(--muted);margin:0 0 14px}
+.sec{border-top:1px solid var(--ink);padding-top:12px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font:15px Archivo,sans-serif}
+.tbl th{font-weight:500;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.tbl td{padding:12px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strong{font-weight:800;font-size:18px}
+.c-pos{width:28px;font-weight:800}
+.team{display:block;font-weight:600}.mgr{display:block;font-size:13px;color:var(--muted)}
+.p1 .c-pos{color:var(--c1)}
+ul{list-style:none;margin:0;padding:0}
+.res,.pl,.fact,.flag{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-family:Archivo,sans-serif}
+.photo{width:44px;height:56px;object-fit:cover;object-position:top;background:var(--panel);flex:none}
+.photo.sm{width:38px;height:48px}
+.noimg{display:grid;place-items:center;font:600 13px Archivo,sans-serif;color:var(--muted)}
+.res-body,.pl-body{flex:1;display:grid}
+.res-body .meta,.pl-body span,.who{font-size:13px;color:var(--muted)}
+.res-pts{text-align:right;display:grid}.res-pts b{font-size:24px;line-height:1}.res-pts span{font-size:13px;color:var(--muted);white-space:nowrap}
+.r1 .res-pts b{color:var(--c2)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.pl-stat{font:800 20px Archivo,sans-serif;text-align:right;white-space:nowrap}.pl-stat i{display:block;font:400 12px Archivo;color:var(--muted)}
+.chance{font:800 18px Archivo,sans-serif;color:var(--c2)}
+.fact>div{display:grid}.fact .k{font-size:13px;color:var(--muted)}
+.race{margin-top:44px}
+.fig{position:relative;height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Archivo,sans-serif}
+.news{margin-top:44px;padding-bottom:48px}
+.news ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.news-item a{display:grid;gap:6px;text-decoration:none}
+.news-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel)}
+.news-src{font:500 13px Archivo,sans-serif;color:var(--c2)}
+.news-t{font:700 20px/1.15 "Archivo Narrow",sans-serif}
+.news-s{font-size:15px;color:var(--muted)}
+.news-item a:hover .news-t{text-decoration:underline}
+.fx{display:grid;grid-template-columns:7.5em 1fr 1.5em 1fr;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--rule);font:15px Archivo,sans-serif}
+.fx-t{color:var(--muted);font-size:13px}.fx-h{text-align:right}.fx-v{text-align:center;color:var(--muted)}
+.badge{width:20px;height:20px;vertical-align:middle;object-fit:contain}.badge.noimg{display:none}
+footer{border-top:3px solid var(--ink);padding:14px 0 32px;font:14px Archivo,sans-serif;color:var(--muted)}
+@media(max-width:900px){.grid2,.tips{grid-template-columns:minmax(0,1fr)}.tips{gap:28px}}
+@media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr)}.lead-pic{min-height:260px;order:-1}.hide-s{display:none}.tbl{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <h1 data-slot="league">League</h1>
+  <div class="dl">Gameweek <span data-slot="next-gw"></span> deadline <b data-slot="deadline"></b><span class="cd" data-slot="countdown"></span></div>
+</div></header>
+
+<main class="wrap">
+  <article class="lead">
+    <div class="lead-text">
+      <p class="kick">Gameweek <span data-slot="gw"></span> review</p>
+      <h2><span data-slot="lead-team"></span> stay top by <span data-slot="gap"></span> <span data-slot="gap-word"></span></h2>
+      <p><span data-slot="gwtop-team"></span> won the week with <span data-slot="gwtop-pts"></span> points, led by captain <span data-slot="gwtop-cap"></span>. <span data-slot="second-team"></span> are the closest challengers.</p>
+      <div class="lead-figs">
+        <div><b data-slot="lead-pts"></b><span>Leader's points</span></div>
+        <div><b data-slot="gwtop-pts"></b><span>Best score this week</span></div>
+        <div><b data-slot="gap"></b><span>Gap at the top</span></div>
+      </div>
+    </div>
+    <figure class="lead-pic" style="margin:0"><span data-slot="gwtop-photo"></span><span class="tag">Captain of the week</span></figure>
+  </article>
+
+  <div class="grid2">
+    <section class="sec"><h3>Standings</h3><p class="sub">Tournament points: 10 for a weekly win down to 1 for last. Updated <span data-slot="updated"></span>.</p><div data-slot="standings"></div></section>
+    <section class="sec"><h3>Gameweek <span data-slot="gw"></span> results</h3><p class="sub">Scores are <span data-slot="gw-state"></span>.</p><ul data-slot="results"></ul></section>
+  </div>
+
+  <div class="tips">
+    <section class="sec"><h3>In form</h3><p class="sub">Highest average over the last 30 days.</p><ul data-slot="form"></ul></section>
+    <section class="sec"><h3>Most transferred in</h3><p class="sub">This gameweek, across all FPL managers.</p><ul data-slot="tin"></ul></section>
+    <section class="sec"><h3>Team news for your league</h3><p class="sub">Flagged players in our five squads.</p><ul data-slot="flags"></ul>
+      <h3 style="margin-top:26px">Talking points</h3><ul data-slot="facts"></ul></section>
+  </div>
+
+  <div class="grid2">
+    <section class="sec race"><h3>The title race</h3><p class="sub">Cumulative tournament points by gameweek.</p><div class="fig" data-race><svg role="img" aria-label="Cumulative tournament points chart"></svg></div></section>
+    <section class="sec race"><h3>Gameweek <span data-slot="next-gw"></span> fixtures</h3><p class="sub">Kick-off times in Malaysia time.</p><ul data-slot="fixtures"></ul></section>
+  </div>
+
+  <section class="sec news"><h3>Latest FPL news</h3><p class="sub">Headlines from FPL and Premier League sites, refreshed with the data.</p><ul data-slot="news"></ul></section>
+</main>
+<footer><div class="wrap">Style preview A: editorial. Data from the official FPL API; player photos from the Premier League.</div></footer>
+<script src="common.js"></script>
+<script>FPL.boot("../");</script>
+</body>
+</html>

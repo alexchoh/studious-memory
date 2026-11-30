@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Style Previews</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1012);--ink:light-dark(#111,#eee);--muted:light-dark(#666,#999);--line:light-dark(#e5e5e5,#2a2a2e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px max(4vw,16px)}
+h1{font-size:32px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+p{color:var(--muted);margin:0 0 28px}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+a{display:grid;grid-template-columns:7px 1fr;gap:16px;padding:18px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}
+a:hover{border-color:var(--ink)}
+a i{border-radius:4px}
+b{font-size:19px}span{display:block;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body><main>
+<h1>Pick a direction</h1>
+<p>Four restyles of the league dashboard, all using the same live data. Open each on your phone too. The current site is unchanged.</p>
+<ol>
+<li><a href="editorial.html"><i style="background:#37003c"></i><div><b>A. Editorial sports magazine</b><span>White pages, purple lead story, newspaper-style headlines. References: Premier League site, The Athletic.</span></div></a></li>
+<li><a href="broadcast.html"><i style="background:#c8ff2e"></i><div><b>B. Dark sports broadcast</b><span>Night pitch, huge condensed numbers, score-bug table. References: Sky Sports, DAZN graphics.</span></div></a></li>
+<li><a href="minimal.html"><i style="background:#0a5cff"></i><div><b>C. Clean minimal dashboard</b><span>Quiet analytics tool, one blue accent, chart first. References: LiveFPL, Linear, Vercel.</span></div></a></li>
+<li><a href="retro.html"><i style="background:#ffd60a"></i><div><b>D. Retro sticker album</b><span>Yellow halftone, tilted player stickers, printed panels. References: 90s sticker albums, fanzines.</span></div></a></li>
+</ol>
+</main></body>
+</html>

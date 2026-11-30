@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>League Review — Retro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  playful terrace fanzine for five mates; loud, a bit cheeky
+   IDEA   a 90s football sticker album page: stickers, stamps, printed panels
+   PICTURE the captain of the week as a big tilted sticker with a points stamp
+   COLOUR sticker yellow #ffd60a ground, black ink, red #ff3b1f and blue #1f4bff as print colours
+   TYPE   Bowlby One for titles and numbers, DM Sans for text
+   LAYOUT yellow masthead with countdown stamp; sticker + headline; table and results as printed panels; stickers for tips */
+:root{color-scheme:light;--bg:#ffd60a;--ink:#111;--paper:#fffdf5;--muted:#4a4535;--red:#ff3b1f;--blue:#1f4bff;--grid:#e9e3cf;--c1:#ff3b1f;--c2:#1f4bff;--c3:#111;--c4:#00a35a;--c5:#a39a7c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(#00000014 1.2px,transparent 1.3px) 0 0/14px 14px;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:24px 8px}
+.top h1{font:400 clamp(30px,5vw,54px)/1 "Bowlby One",sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.stamp{border:3px solid var(--ink);background:var(--paper);padding:8px 14px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink);font-weight:700;font-size:14px}
+.cd{display:flex;gap:8px;margin-top:2px}.cd-part b{font:400 22px "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}.cd-part i{font-style:normal;font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-top:28px}
+.sticker{position:relative;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);padding:12px 12px 0;display:grid;justify-items:center}
+.sticker .hero-photo{width:100%;height:auto;display:block;background:linear-gradient(var(--blue),#5b7cff)}
+.sticker .noimg{width:100%;aspect-ratio:110/140;display:grid;place-items:center;font:400 90px "Bowlby One",sans-serif;color:#ffffffa0;background:linear-gradient(var(--blue),#5b7cff)}
+.sticker .cap{font:400 22px "Bowlby One",sans-serif;padding:8px 0 10px;text-transform:uppercase;text-align:center}
+.sticker .pts{position:absolute;top:-18px;right:-18px;width:86px;height:86px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(10deg);font:400 30px/1 "Bowlby One",sans-serif}
+.sticker .pts small{font:700 12px "DM Sans",sans-serif}
+.hero h2{font:400 clamp(34px,5.5vw,64px)/1 "Bowlby One",sans-serif;margin:0;text-transform:uppercase;text-wrap:balance}
+.hero p{font-size:18px;max-width:52ch;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:var(--ink);color:var(--bg);padding:6px 12px;font-weight:700;border-radius:999px;font-size:15px}
+.chip.r{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:48px}
+.panel{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px}
+h3{font:400 24px/1.05 "Bowlby One",sans-serif;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;padding:6px;border-bottom:3px solid var(--ink);font-size:13px}
+.tbl td{padding:10px 6px;border-bottom:2px dashed var(--grid)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strong{font:400 20px "Bowlby One",sans-serif}
+.c-pos{font:400 20px "Bowlby One",sans-serif;width:30px}
+.p1 td{background:#fff3b0}.p1 .c-pos{color:var(--red)}
+.team{display:block;font-weight:700}.mgr{display:block;font-size:13px;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0}
+.res,.fact,.flag{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dashed var(--grid)}
+.photo{width:44px;height:56px;object-fit:cover;object-position:top;background:var(--bg);border:2px solid var(--ink);flex:none}
+.photo.sm{width:40px;height:50px}
+.noimg{display:grid;place-items:center;font-weight:700;font-size:13px}
+.res-body,.pl-body{flex:1;display:grid}
+.meta,.pl-body span,.who{font-size:13px;color:var(--muted)}
+.res-pts{display:grid;text-align:right}.res-pts b{font:400 26px/1 "Bowlby One",sans-serif}.res-pts span{font-size:12px;color:var(--muted);white-space:nowrap}
+.r1 .res-pts b{color:var(--red)}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.stickers .pl{background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;justify-items:center;text-align:center;padding:10px 8px;gap:4px}
+.stickers .pl:nth-child(odd){transform:rotate(-1.5deg)}.stickers .pl:nth-child(even){transform:rotate(1.5deg)}
+.stickers .photo{width:72px;height:92px}
+.pl-stat{font:400 22px "Bowlby One",sans-serif;color:var(--red);white-space:nowrap}.pl-stat i{font:700 12px "DM Sans";color:var(--muted);margin-left:4px}
+.pl-body b{font-weight:700}
+.chance{font:400 22px "Bowlby One",sans-serif;color:var(--red)}
+.fact>div{display:grid}.fact .k{font-size:12px;font-weight:700;color:var(--blue)}
+.fig{position:relative;height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"DM Sans",sans-serif}
+.fx{display:grid;grid-template-columns:6.5em 1fr 1.4em 1fr;align-items:center;gap:6px;padding:6px 0;border-bottom:2px dashed var(--grid);font-weight:700}
+.fx-t{color:var(--muted);font-weight:400;font-size:13px}.fx-h{text-align:right}.fx-v{text-align:center;color:var(--red)}
+.badge{width:20px;height:20px;vertical-align:middle;object-fit:contain}.badge.noimg{display:none}
+.news ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.news-item a{display:grid;gap:6px;text-decoration:none;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;height:100%}
+.news-item a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.news-img{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
+.news-src{font-size:13px;font-weight:700;color:var(--blue)}
+.news-t{font:400 18px/1.15 "Bowlby One",sans-serif}
+.news-s{font-size:14px;color:var(--muted)}
+.none{color:var(--muted)}
+section{margin-top:40px}
+footer.wrap{padding-block:36px;font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transform:none!important}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.sticker{max-width:220px;margin:0 auto}.hide-s{display:none}.tbl{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1 data-slot="league"></h1>
+  <div class="stamp">GW<span data-slot="next-gw"></span> deadline · <span data-slot="deadline"></span><div class="cd" data-slot="countdown"></div></div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="sticker"><span data-slot="gwtop-photo"></span><span class="cap" data-slot="gwtop-cap"></span><span class="pts"><span data-slot="gwtop-pts"></span><small>pts</small></span></div>
+    <div>
+      <h2><span data-slot="lead-team"></span> hang on at the top</h2>
+      <p>Gameweek <span data-slot="gw"></span> belonged to <b data-slot="gwtop-team"></b> on <span data-slot="gwtop-pts"></span> points. Up top, <span data-slot="second-team"></span> are breathing down their necks.</p>
+      <div class="chips"><span class="chip r">Gap: <span data-slot="gap"></span></span><span class="chip">Leader on <span data-slot="lead-pts"></span></span><span class="chip">Updated <span data-slot="updated"></span></span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel"><h3>The table</h3><p class="sub">10, 7, 5, 2, 1 points for each weekly finish.</p><div data-slot="standings"></div></div>
+    <div class="panel"><h3>GW<span data-slot="gw"></span> scores</h3><p class="sub">Scores are <span data-slot="gw-state"></span>.</p><ul data-slot="results"></ul></div>
+  </div>
+
+  <section><h3>Hot right now</h3><ul class="stickers" data-slot="form"></ul></section>
+  <section><h3>Everyone's buying</h3><ul class="stickers" data-slot="tin"></ul></section>
+
+  <div class="grid">
+    <div class="panel"><h3>Title race</h3><div class="fig" data-race><svg role="img" aria-label="Cumulative tournament points chart"></svg></div></div>
+    <div class="panel"><h3>Physio's room</h3><ul data-slot="flags"></ul><h3 style="margin-top:22px">Banter board</h3><ul data-slot="facts"></ul></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel"><h3>GW<span data-slot="next-gw"></span> fixtures</h3><p class="sub">Malaysia time.</p><ul data-slot="fixtures"></ul></div>
+    <section class="news" style="margin-top:0"><h3>Read all about it</h3><ul data-slot="news"></ul></section>
+  </div>
+</main>
+<footer class="wrap">Style preview D: retro. Data from the official FPL API; player photos from the Premier League.</footer>
+<script src="common.js"></script>
+<script>FPL.boot("../");</script>
+</body>
+</html>

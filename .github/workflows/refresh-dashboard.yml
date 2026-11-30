@@ -52,10 +52,20 @@ jobs:
           python3 fetch_data.py
           python3 render.py
 
+      # News, deadlines, form and injury data for the style previews.
+      # Best-effort: a failure here must not block the dashboard deploy.
+      - name: Fetch extras (news, deadlines, player form)
+        working-directory: fpl_tournament
+        continue-on-error: true
+        run: python3 fetch_extras.py
+
       - name: Assemble Pages site
         run: |
           mkdir -p _site
           cp fpl_tournament/dashboard.html _site/index.html
+          cp fpl_tournament/data.json _site/data.json
+          if [ -f fpl_tournament/extras.json ]; then cp fpl_tournament/extras.json _site/extras.json; else echo '{}' > _site/extras.json; fi
+          cp -r fpl_tournament/previews _site/preview
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
