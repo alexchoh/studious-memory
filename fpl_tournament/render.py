@@ -24,6 +24,12 @@ def main():
     except (OSError, ValueError):
         extras = {}
 
+    # Manager profile photos: managers/<entry_id>.jpg, published beside the page.
+    photo_dir = os.path.join(HERE, "managers")
+    extras["manager_photos"] = sorted(
+        int(f[:-4]) for f in os.listdir(photo_dir) if f.endswith(".jpg") and f[:-4].isdigit()
+    ) if os.path.isdir(photo_dir) else []
+
     # Prevent a premature </script> close if any name or headline contained it.
     def safe(obj):
         return json.dumps(obj).replace("</", "<\\/")

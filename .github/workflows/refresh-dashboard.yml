@@ -66,6 +66,7 @@ jobs:
         run: |
           mkdir -p _site
           cp fpl_tournament/dashboard.html _site/index.html
+          cp -r fpl_tournament/managers _site/managers
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

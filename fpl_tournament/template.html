@@ -55,6 +55,14 @@ h3{font:400 24px/1.05 "Bowlby One",sans-serif;text-transform:uppercase;margin:0 
 .strong{font:400 20px "Bowlby One",sans-serif}
 .c-pos{font:400 20px "Bowlby One",sans-serif;width:30px}
 .p1 td{background:var(--hi)}.p1 .c-pos{color:var(--red)}
+.who-cell{display:flex;align-items:center;gap:10px}
+.face{width:44px;height:44px;object-fit:cover;border:2px solid var(--ink);background:var(--paper);flex:none;transform:rotate(-2deg)}
+.face.noimg{display:grid;place-items:center;font:400 15px "Bowlby One",sans-serif;background:var(--blue);color:#fff}
+.face.lg{width:52px;height:52px}.face.xs{width:28px;height:28px;font-size:11px;border-width:1.5px}
+.sticker .mgr-tag{position:absolute;left:-16px;bottom:52px;display:grid;justify-items:center;gap:2px;transform:rotate(-6deg)}
+.sticker .mgr-tag .face{width:74px;height:74px;border-width:3px;box-shadow:3px 3px 0 var(--ink);transform:none}
+.sticker .mgr-tag .face.noimg{font-size:26px}
+.sticker .mgr-tag .mgr-name{background:var(--ink);color:var(--bg);font-weight:700;font-size:12px;padding:1px 6px;white-space:nowrap}
 .team{display:block;font-weight:700}.mgr{display:block;font-size:13px;color:var(--muted)}
 .used{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .used span{font-size:11px;font-weight:700;border:1.5px solid var(--ink);padding:0 5px;border-radius:4px;white-space:nowrap}
@@ -117,7 +125,7 @@ footer.wrap{padding-block:40px;font-size:13px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transform:none!important}}
 @media(max-width:900px){.grid,.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.sticker{max-width:220px;margin:0 auto}.hide-s{display:none}.tbl{font-size:14px}.stamp{transform:none}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.sticker{max-width:220px;margin:0 auto}.hide-s{display:none}.tbl{font-size:14px}.tbl td{padding:8px 4px}.face.lg{width:36px;height:36px}.who-cell{gap:8px}.stamp{transform:none}}
 </style>
 </head>
 <body>
@@ -135,7 +143,7 @@ footer.wrap{padding-block:40px;font-size:13px}
 <main class="wrap">
   <div id="view-board" role="tabpanel" aria-labelledby="tab-board">
     <div class="hero">
-      <div class="sticker"><span id="hero-photo"></span><span class="cap" id="hero-cap"></span><span class="pts"><span id="hero-pts"></span><small>pts</small></span></div>
+      <div class="sticker"><span id="hero-photo"></span><span class="cap" id="hero-cap"></span><span class="pts"><span id="hero-pts"></span><small>pts</small></span><span class="mgr-tag" id="hero-mgr"></span></div>
       <div>
         <h2 id="headline"></h2>
         <p id="standfirst"></p>
@@ -208,6 +216,12 @@ const badgeUrls = (c) => [`https://resources.premierleague.com/premierleague25/b
 const img = (u, alt, cls, label) => `<img class="${cls}" src="${esc(u[0])}" data-alt="${esc(u.slice(1).join("|"))}" data-label="${esc(label)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
 const BYNAME = EXTRAS.players_by_name || {};
 const photo = (name, cls = "photo", code = BYNAME[name]?.code) => (code ? img(photoUrls(code), name, cls, initials(name)) : `<span class="${cls} noimg">${esc(initials(name))}</span>`);
+// Manager photos live in managers/<entry_id>.jpg; render.py lists which exist.
+const MGR = new Set((EXTRAS.manager_photos || []).map(String));
+const firstName = (n) => String(n || "").split(" ")[0];
+const face = (id, name, cls = "face") => MGR.has(String(id))
+  ? `<img class="${cls}" src="managers/${esc(id)}.jpg" data-alt="" data-label="${esc(initials(name))}" alt="${esc(name)}" loading="lazy">`
+  : `<span class="${cls} noimg" title="${esc(name)}">${esc(initials(name))}</span>`;
 const badge = (c, n) => (c ? img(badgeUrls(c), n, "badge", n) : "");
 document.addEventListener("error", (ev) => {
   const el = ev.target;
@@ -248,6 +262,8 @@ if (board.length && latest) {
   const top = [...latest.entries].sort((a, b) => b.gw_points - a.gw_points)[0];
   $("hero-photo").innerHTML = photo(top.captain, "photo hero-photo");
   $("hero-cap").textContent = top.captain;
+  const topMgr = board.find((r) => r.entry_id === top.entry_id);
+  $("hero-mgr").innerHTML = face(top.entry_id, topMgr?.manager_name || top.manager_name) + `<span class="mgr-name">${esc(firstName(topMgr?.manager_name || top.manager_name))}</span>`;
   $("hero-pts").textContent = top.gw_points;
   $("headline").textContent = gap === 0 ? `${lead.team_name} and ${second.team_name} level at the top` : gap <= 3 ? `${lead.team_name} hang on at the top` : `${lead.team_name} pull clear at the top`;
   $("standfirst").innerHTML = latest.finished
@@ -264,16 +280,16 @@ if (board.length && latest) {
 // ---------- Standings ----------
 $("scoring-note").textContent = Object.values(scoring).join(", ") + " points for each weekly finish. Ties share the points.";
 const latestPts = Object.fromEntries((latest?.entries || []).map((e) => [e.entry_id, e.gw_points]));
-$("standings").innerHTML = `<div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">GW${latest?.gw ?? ""}</th><th class="num hide-s">Wins</th><th class="num hide-s">FPL</th><th class="num">Won</th></tr></thead><tbody>${
+$("standings").innerHTML = `<div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num hide-s">GW${latest?.gw ?? ""}</th><th class="num hide-s">Wins</th><th class="num hide-s">FPL</th><th class="num">Won</th></tr></thead><tbody>${
   board.map((r) => `<tr class="p${r.position}"><td class="c-pos">${r.position}</td>
-    <td><span class="team">${esc(r.team_name)}</span><span class="mgr">${esc(r.manager_name)}</span>${r.chips_used?.length ? `<span class="used" title="Chips used">${r.chips_used.map((c) => `<span>${esc(CHIP_SHORT[c] || c)}</span>`).join("")}</span>` : ""}</td>
-    <td class="num strong">${pts(r.tournament_points)}</td><td class="num">${esc(latestPts[r.entry_id] ?? "")}</td>
+    <td><div class="who-cell">${face(r.entry_id, r.manager_name, "face lg")}<div><span class="team">${esc(r.team_name)}</span><span class="mgr">${esc(r.manager_name)}</span>${r.chips_used?.length ? `<span class="used" title="Chips used">${r.chips_used.map((c) => `<span>${esc(CHIP_SHORT[c] || c)}</span>`).join("")}</span>` : ""}</div></div></td>
+    <td class="num strong">${pts(r.tournament_points)}</td><td class="num hide-s">${esc(latestPts[r.entry_id] ?? "")}</td>
     <td class="num hide-s">${pts(r.gw_wins)}</td><td class="num hide-s">${r.fpl_total_points}</td><td class="num">${rm(r.weekly_cash_won)}</td></tr>`).join("")
 }</tbody></table></div>`;
 
 // ---------- Gameweek results and facts ----------
 function resultsHtml(g) {
-  return [...g.entries].sort((a, b) => b.gw_points - a.gw_points).map((e, i) => `<li class="res r${i + 1}">${photo(e.captain, "photo cap")}
+  return [...g.entries].sort((a, b) => b.gw_points - a.gw_points).map((e, i) => `<li class="res r${i + 1}">${face(e.entry_id, e.manager_name, "face lg")}
     <div class="res-body"><span class="team">${esc(e.team_name)}</span>
     <span class="meta">C: ${esc(e.captain)}${e.chip ? ` · ${esc(CHIP[e.chip] || e.chip)}` : ""}${e.transfer_cost ? ` · −${e.transfer_cost} hit` : ""}${e.points_on_bench ? ` · ${e.points_on_bench} on bench` : ""}</span></div>
     <div class="res-pts"><b>${e.gw_points}</b><span>+${pts(e.tournament_points)}${e.cash_prize ? ` · ${rm(e.cash_prize)}` : ""}</span></div></li>`).join("");
@@ -371,10 +387,10 @@ $("money").innerHTML = [[board.length, "Players"], [rm(P.season_entry_per_player
 $("scoring").innerHTML = Object.entries(scoring).map(([k, v]) => `<div><b>${esc(v)}</b>${esc(k)}</div>`).join("");
 const prow = (a, b, cls = "") => `<div class="prow ${cls}"><span>${a}</span><span class="amt">${b}</span></div>`;
 const places = ["Champion", "Runner-up", "Third place"];
-const nowRows = (list, key) => list.filter((s) => s.position <= 3).map((s) => prow(`${s.position}. ${esc(s.team_name)}`, rm(s[key]))).join("");
+const nowRows = (list, key) => list.filter((s) => s.position <= 3).map((s) => prow(`<span class="who-cell">${face(s.entry_id, s.manager_name, "face xs")}${s.position}. ${esc(s.team_name)}</span>`, rm(s[key]))).join("");
 $("pots").innerHTML = [
   `<div class="panel"><h3>FPL league</h3><p class="sub">Total FPL points after GW38.</p>${(P.fpl_league_prizes || []).map((a, i) => prow(places[i], rm(a))).join("")}${prow("Prize pool", rm(P.fpl_league_pool), "total")}<div class="now"><span class="k">If it ended today</span>${nowRows(fplStand, "prize")}</div></div>`,
-  `<div class="panel"><h3>Weekly cash</h3><p class="sub">${rm(P.weekly_pool_per_gw)} collected every gameweek.</p>${prow("Highest score", rm(P.weekly_prizes?.[0]))}${prow("2nd highest", rm(P.weekly_prizes?.[1]))}${prow("To the F1 pool", rm(P.f1_pool_contribution_per_gw))}${prow("Paid over 38 GWs", rm(P.weekly_cash_pool_total), "total")}<div class="now"><span class="k">${lastDone ? `GW${lastDone.gw} winners` : "Winners"}</span>${lastDone ? lastDone.entries.filter((e) => e.cash_prize > 0).map((e) => prow(esc(e.team_name), rm(e.cash_prize))).join("") : prow("No gameweek finished yet", "")}</div></div>`,
+  `<div class="panel"><h3>Weekly cash</h3><p class="sub">${rm(P.weekly_pool_per_gw)} collected every gameweek.</p>${prow("Highest score", rm(P.weekly_prizes?.[0]))}${prow("2nd highest", rm(P.weekly_prizes?.[1]))}${prow("To the F1 pool", rm(P.f1_pool_contribution_per_gw))}${prow("Paid over 38 GWs", rm(P.weekly_cash_pool_total), "total")}<div class="now"><span class="k">${lastDone ? `GW${lastDone.gw} winners` : "Winners"}</span>${lastDone ? lastDone.entries.filter((e) => e.cash_prize > 0).map((e) => prow(`<span class="who-cell">${face(e.entry_id, e.manager_name, "face xs")}${esc(e.team_name)}</span>`, rm(e.cash_prize))).join("") : prow("No gameweek finished yet", "")}</div></div>`,
   `<div class="panel"><h3>F1 championship</h3><p class="sub">Our own weekly points table.</p>${(P.f1_championship_prizes || []).map((a, i) => prow(places[i], rm(a))).join("")}${prow("Prize pool", rm(P.f1_championship_pool), "total")}<div class="now"><span class="k">If it ended today</span>${nowRows(board, "f1_prize")}</div></div>`,
 ].join("");
 $("breakdown").innerHTML = prow("FPL league", rm(P.fpl_league_pool)) + prow("F1 championship", rm(P.f1_championship_pool)) + prow("Weekly cash prizes", rm(P.weekly_cash_pool_total)) + prow("Total", rm(P.total_season_prize_money), "total");

@@ -58,3 +58,18 @@ Then republish `dashboard.html` to the existing artifact URL above.
 
 Ties split the combined points of the ranks they occupy evenly (e.g. two teams
 tied for 2nd/3rd each get `(7+5)/2 = 6`).
+
+## Manager photos
+
+Profile photos live in `fpl_tournament/managers/<entry_id>.jpg` (square, about
+320x320, no EXIF). The entry id is the manager's FPL team id, so photos survive
+team renames. To add or replace one, commit a file with the right name; the next
+refresh publishes it. Managers without a file get an initials sticker.
+
+| Manager | Entry id |
+|---|---|
+| Benjamin Mok | 2587326 |
+| Kang Wen Xiang | 4311517 |
+| Dhanish Nair | 518845 |
+| Alex Choh | 2065358 |
+| Nick Tan | 7548951 |
