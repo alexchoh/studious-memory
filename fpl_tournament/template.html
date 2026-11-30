@@ -30,9 +30,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab:focus-visible,.seg button:focus-visible,.gwtab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-top:32px}
 .sticker{position:relative;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);padding:12px 12px 0;display:grid;justify-items:center}
-.sticker .hero-photo{width:100%;height:auto;display:block;background:linear-gradient(var(--blue),#5b7cff)}
-.sticker .noimg{width:100%;aspect-ratio:110/140;display:grid;place-items:center;font:400 90px "Bowlby One",sans-serif;color:#ffffffa0;background:linear-gradient(var(--blue),#5b7cff);border:0}
-.sticker .cap{font:400 22px "Bowlby One",sans-serif;padding:8px 0 10px;text-transform:uppercase;text-align:center}
+.sticker .hero-face{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;border:0;transform:none;background:var(--blue)}
+.sticker .hero-face.noimg{display:grid;place-items:center;font:400 90px "Bowlby One",sans-serif;color:#ffffffc0;background:linear-gradient(var(--blue),#5b7cff)}
+.sticker .cap{font:400 22px/1.05 "Bowlby One",sans-serif;padding:8px 0 10px;text-transform:uppercase;text-align:center}
+.sticker .cap small{display:block;font:700 13px "DM Sans",sans-serif;text-transform:none;color:var(--muted)}
 .sticker .pts{position:absolute;top:-18px;right:-18px;width:86px;height:86px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(10deg);font:400 30px/1 "Bowlby One",sans-serif}
 .sticker .pts small{font:700 12px "DM Sans",sans-serif}
 .hero h2{font:400 clamp(34px,5.5vw,64px)/1 "Bowlby One",sans-serif;margin:0;text-transform:uppercase;text-wrap:balance}
@@ -59,10 +60,10 @@ h3{font:400 24px/1.05 "Bowlby One",sans-serif;text-transform:uppercase;margin:0 
 .face{width:44px;height:44px;object-fit:cover;border:2px solid var(--ink);background:var(--paper);flex:none;transform:rotate(-2deg)}
 .face.noimg{display:grid;place-items:center;font:400 15px "Bowlby One",sans-serif;background:var(--blue);color:#fff}
 .face.lg{width:52px;height:52px}.face.xs{width:28px;height:28px;font-size:11px;border-width:1.5px}
-.sticker .mgr-tag{position:absolute;left:-16px;bottom:52px;display:grid;justify-items:center;gap:2px;transform:rotate(-6deg)}
-.sticker .mgr-tag .face{width:74px;height:74px;border-width:3px;box-shadow:3px 3px 0 var(--ink);transform:none}
-.sticker .mgr-tag .face.noimg{font-size:26px}
-.sticker .mgr-tag .mgr-name{background:var(--ink);color:var(--bg);font-weight:700;font-size:12px;padding:1px 6px;white-space:nowrap}
+.sticker .cap-tag{position:absolute;left:-20px;bottom:64px;display:grid;justify-items:center;gap:2px;transform:rotate(-7deg)}
+.sticker .cap-tag .photo{width:78px;height:99px;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:linear-gradient(#ff6a52,var(--red))}
+.sticker .cap-tag .photo.noimg{color:#fff;font:400 24px "Bowlby One",sans-serif}
+.sticker .cap-tag .mgr-name{background:var(--ink);color:var(--bg);font-weight:700;font-size:12px;padding:1px 6px;white-space:nowrap}
 .team{display:block;font-weight:700}.mgr{display:block;font-size:13px;color:var(--muted)}
 .used{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .used span{font-size:11px;font-weight:700;border:1.5px solid var(--ink);padding:0 5px;border-radius:4px;white-space:nowrap}
@@ -143,7 +144,7 @@ footer.wrap{padding-block:40px;font-size:13px}
 <main class="wrap">
   <div id="view-board" role="tabpanel" aria-labelledby="tab-board">
     <div class="hero">
-      <div class="sticker"><span id="hero-photo"></span><span class="cap" id="hero-cap"></span><span class="pts"><span id="hero-pts"></span><small>pts</small></span><span class="mgr-tag" id="hero-mgr"></span></div>
+      <div class="sticker"><span id="hero-photo"></span><span class="cap" id="hero-cap"></span><span class="pts"><span id="hero-pts"></span><small>pts</small></span><span class="cap-tag" id="hero-captag"></span></div>
       <div>
         <h2 id="headline"></h2>
         <p id="standfirst"></p>
@@ -260,10 +261,11 @@ if (board.length && latest) {
   const [lead, second] = board;
   const gap = lead.tournament_points - (second ? second.tournament_points : 0);
   const top = [...latest.entries].sort((a, b) => b.gw_points - a.gw_points)[0];
-  $("hero-photo").innerHTML = photo(top.captain, "photo hero-photo");
-  $("hero-cap").textContent = top.captain;
   const topMgr = board.find((r) => r.entry_id === top.entry_id);
-  $("hero-mgr").innerHTML = face(top.entry_id, topMgr?.manager_name || top.manager_name) + `<span class="mgr-name">${esc(firstName(topMgr?.manager_name || top.manager_name))}</span>`;
+  const topName = topMgr?.manager_name || top.manager_name;
+  $("hero-photo").innerHTML = face(top.entry_id, topName, "hero-face");
+  $("hero-cap").innerHTML = `${esc(topName)}<small>${esc(top.team_name)}</small>`;
+  $("hero-captag").innerHTML = photo(top.captain, "photo") + `<span class="mgr-name">C: ${esc(top.captain)}</span>`;
   $("hero-pts").textContent = top.gw_points;
   $("headline").textContent = gap === 0 ? `${lead.team_name} and ${second.team_name} level at the top` : gap <= 3 ? `${lead.team_name} hang on at the top` : `${lead.team_name} pull clear at the top`;
   $("standfirst").innerHTML = latest.finished
