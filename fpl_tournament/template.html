@@ -1,1298 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__PAGE_TITLE__</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-  rel="stylesheet"
-/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light;
-    --page-bg: #f5f7f1;
-    --surface: #ffffff;
-    --surface-2: #edf1e7;
-    --surface-3: #e3e9dc;
-    --border: rgba(10, 20, 12, 0.12);
-    --border-soft: rgba(10, 20, 12, 0.07);
-    --text-primary: #10140f;
-    --text-secondary: #47533f;
-    --text-muted: #7a8571;
-    --accent: #1f8a4c;
-    --accent-strong: #146536;
-    --accent-ink: #ffffff;
-    --accent-wash: rgba(31, 138, 76, 0.09);
-    --gold: #a5721b;
-    --gold-ink: #ffffff;
-    --gold-wash: #fbecd2;
-    --live: #c62e2e;
-    --live-wash: rgba(198, 46, 46, 0.1);
-    --good: #0ca30c;
-    --series-1: #2a78d6;
-    --series-2: #eb6834;
-    --series-3: #1baf7a;
-    --series-4: #c98100;
-    --series-5: #e87ba4;
-    --shadow: 0 1px 2px rgba(10, 20, 12, 0.06), 0 8px 24px -12px rgba(10, 20, 12, 0.18);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --page-bg: #0a0f0a;
-      --surface: #121a12;
-      --surface-2: #182018;
-      --surface-3: #202a1f;
-      --border: rgba(255, 255, 255, 0.1);
-      --border-soft: rgba(255, 255, 255, 0.06);
-      --text-primary: #eef2ea;
-      --text-secondary: #b6c2b1;
-      --text-muted: #7f8a7a;
-      --accent: #3ddc72;
-      --accent-strong: #5ee68c;
-      --accent-ink: #07160c;
-      --accent-wash: rgba(61, 220, 114, 0.1);
-      --gold: #e8b84b;
-      --gold-ink: #241a02;
-      --gold-wash: rgba(232, 184, 75, 0.12);
-      --live: #e66767;
-      --live-wash: rgba(230, 103, 103, 0.14);
-      --good: #2fc12f;
-      --series-1: #3987e5;
-      --series-2: #d95926;
-      --series-3: #199e70;
-      --series-4: #d99b1c;
-      --series-5: #d55181;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --page-bg: #0a0f0a;
-    --surface: #121a12;
-    --surface-2: #182018;
-    --surface-3: #202a1f;
-    --border: rgba(255, 255, 255, 0.1);
-    --border-soft: rgba(255, 255, 255, 0.06);
-    --text-primary: #eef2ea;
-    --text-secondary: #b6c2b1;
-    --text-muted: #7f8a7a;
-    --accent: #3ddc72;
-    --accent-strong: #5ee68c;
-    --accent-ink: #07160c;
-    --accent-wash: rgba(61, 220, 114, 0.1);
-    --gold: #e8b84b;
-    --gold-ink: #241a02;
-    --gold-wash: rgba(232, 184, 75, 0.12);
-    --live: #e66767;
-    --live-wash: rgba(230, 103, 103, 0.14);
-    --good: #2fc12f;
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #d99b1c;
-    --series-5: #d55181;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
-  }
-
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--page-bg);
-    color: var(--text-primary);
-  }
-  body {
-    font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 28px 20px 80px;
-  }
-
-  /* ---------- Header ---------- */
-  .masthead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 20px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 28px;
-  }
-  .masthead-title {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .eyebrow {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 500;
-  }
-  h1 {
-    font-family: "Teko", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: clamp(34px, 6vw, 46px);
-    letter-spacing: 0.01em;
-    margin: 0;
-    line-height: 0.95;
-    text-wrap: balance;
-  }
-  .masthead-meta {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: right;
-  }
-  .masthead-meta strong { color: var(--text-secondary); font-weight: 500; }
-
-  /* ---------- Section headings ---------- */
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 44px 0 14px;
-  }
-  .section-head h2 {
-    font-family: "Teko", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 26px;
-    letter-spacing: 0.01em;
-    margin: 0;
-    text-transform: uppercase;
-  }
-  .section-sub {
-    font-size: 13px;
-    color: var(--text-muted);
-  }
-
-  /* ---------- Hero / leader card ---------- */
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .leader-card {
-    background: linear-gradient(155deg, var(--gold-wash), var(--surface) 55%);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-    position: relative;
-    overflow: hidden;
-  }
-  .leader-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      100deg,
-      transparent,
-      transparent 42px,
-      var(--border-soft) 42px,
-      var(--border-soft) 43px
-    );
-    pointer-events: none;
-    opacity: 0.6;
-  }
-  .leader-label {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 500;
-  }
-  .leader-name {
-    font-family: "Teko", system-ui, sans-serif;
-    font-size: clamp(30px, 5vw, 42px);
-    font-weight: 600;
-    line-height: 1;
-    margin: 6px 0 2px;
-  }
-  .leader-manager { color: var(--text-secondary); font-size: 14px; margin-bottom: 14px; }
-  .leader-stats { display: flex; gap: 26px; align-items: baseline; }
-  .leader-stat-value {
-    font-family: "Teko", system-ui, sans-serif;
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1;
-  }
-  .leader-stat-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-  }
-  .margin-note { margin-top: 12px; font-size: 13px; color: var(--text-secondary); }
-
-  .scoring-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-  }
-  .scoring-card h3 {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 0 0 12px;
-    font-weight: 500;
-  }
-  .scoring-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 14px;
-  }
-  .scoring-row:last-child { border-bottom: none; }
-  .scoring-rank { color: var(--text-secondary); }
-  .scoring-pts {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- Leaderboard table ---------- */
-  .board {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    overflow-x: auto;
-  }
-  table { border-collapse: collapse; width: 100%; }
-  /* Only the wide, many-column tables need a min-width - and only inside a
-     container that scrolls locally (.board, .gw-card both have
-     overflow-x: auto). A bare `table` selector previously forced this
-     640px minimum onto every table on the page, including the small
-     2-column prize breakdown table, which had nowhere to scroll and blew
-     out the whole page horizontally instead. */
-  #board-table, .gw-table { min-width: 640px; }
-  thead th {
-    text-align: left;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 500;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-  }
-  thead th.num, td.num { text-align: right; }
-  tbody td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border-soft);
-    font-size: 14px;
-    vertical-align: middle;
-  }
-  tbody tr:last-child td { border-bottom: none; }
-  tbody tr.is-leader { background: var(--gold-wash); }
-  td.num { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
-  .pos-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    font-family: "Teko", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    background: var(--surface-2);
-    color: var(--text-secondary);
-  }
-  .pos-badge.p1 { background: var(--gold); color: var(--gold-ink); }
-  .team-cell { display: flex; align-items: center; gap: 10px; }
-  .team-name { font-weight: 600; color: var(--text-primary); }
-  .manager-name { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; }
-  .chip-tag {
-    display: inline-block;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 5px;
-    background: var(--accent-wash);
-    color: var(--accent-strong);
-    margin-left: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 22px; }
-  .spark i {
-    display: block;
-    width: 4px;
-    border-radius: 1px;
-    background: var(--accent);
-    opacity: 0.85;
-  }
-
-  /* ---------- Chart ---------- */
-  .chart-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 22px 12px;
-    box-shadow: var(--shadow);
-  }
-  .chart-toggle { display: flex; gap: 6px; margin-bottom: 14px; }
-  .chart-toggle-btn {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-secondary);
-    cursor: pointer;
-  }
-  .chart-toggle-btn:hover { color: var(--text-primary); }
-  .chart-toggle-btn[aria-selected="true"] {
-    background: var(--accent-wash);
-    border-color: var(--accent);
-    color: var(--accent-strong);
-    font-weight: 600;
-  }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-bottom: 6px; font-size: 12.5px; }
-  .legend-item { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); }
-  .legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-  .chart-svg-wrap { position: relative; }
-  .chart-tooltip {
-    position: absolute;
-    pointer-events: none;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 12px;
-    box-shadow: var(--shadow);
-    opacity: 0;
-    transition: opacity 0.1s ease;
-    z-index: 5;
-    min-width: 130px;
-  }
-  .chart-tooltip.visible { opacity: 1; }
-  .chart-tooltip .tt-gw { font-family: "IBM Plex Mono", monospace; color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .chart-tooltip .tt-row { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
-  .chart-tooltip .tt-row span:first-child { display: flex; align-items: center; gap: 5px; color: var(--text-secondary); }
-  .chart-tooltip .tt-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-  .chart-tooltip .tt-val { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
-
-  /* ---------- Gameweek cards ---------- */
-  .gw-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    padding: 16px 20px 20px;
-  }
-  .gw-tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .gw-tab-btn {
-    flex: none;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12.5px;
-    font-weight: 500;
-    padding: 7px 13px;
-    border-radius: 100px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-secondary);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .gw-tab-btn:hover { color: var(--text-primary); }
-  .gw-tab-btn[aria-selected="true"] {
-    background: var(--accent-wash);
-    border-color: var(--accent);
-    color: var(--accent-strong);
-    font-weight: 600;
-  }
-  .gw-tab-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--live); flex: none;
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  .gw-panel-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-  .gw-head-left { display: flex; align-items: center; gap: 12px; }
-  .gw-num {
-    font-family: "Teko", system-ui, sans-serif;
-    font-size: 26px;
-    font-weight: 600;
-  }
-  .status-pill {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 100px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .status-pill.live { background: var(--live-wash); color: var(--live); }
-  .status-pill.done { background: var(--surface-2); color: var(--text-muted); }
-  .live-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--live);
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .gw-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  .gw-table th {
-    text-align: left;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 500;
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .gw-table th.num, .gw-table td.num { text-align: right; }
-  .gw-table td {
-    padding: 9px 10px;
-    font-size: 13.5px;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .gw-table tr:last-child td { border-bottom: none; }
-  .medal { font-family: "Teko", system-ui, sans-serif; font-weight: 600; font-size: 17px; }
-  .medal.m1 { color: var(--gold); }
-  .tourney-pts {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 500;
-    color: var(--accent-strong);
-    font-variant-numeric: tabular-nums;
-  }
-  .cap-tag { font-size: 12px; color: var(--text-secondary); }
-  .cap-tag b { color: var(--text-primary); font-weight: 600; }
-
-  .facts-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .fact-chip {
-    flex: 1 1 210px;
-    background: var(--surface-2);
-    border: 1px solid var(--border-soft);
-    border-radius: 10px;
-    padding: 10px 13px;
-  }
-  .fact-label {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-  .fact-value { font-size: 13.5px; color: var(--text-primary); }
-  .fact-value b { font-weight: 600; }
-
-  footer {
-    margin-top: 50px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  a { color: var(--accent-strong); }
-
-  .empty-note { padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px; }
-
-  /* ---------- Tabs ---------- */
-  .tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0;
-  }
-  .tab-btn {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-weight: 500;
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    padding: 10px 4px 12px;
-    cursor: pointer;
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-right: 22px;
-  }
-  .tab-btn:hover { color: var(--text-primary); }
-  .tab-btn[aria-selected="true"] { color: var(--text-primary); }
-  .tab-btn[aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    border-radius: 2px;
-  }
-
-  /* ---------- Rules & Prizes ---------- */
-  .prize-lede {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 22px;
-    box-shadow: var(--shadow);
-    margin-bottom: 6px;
-  }
-  .prize-lede-stat { text-align: left; }
-  .prize-lede-value {
-    font-family: "Teko", system-ui, sans-serif;
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1;
-  }
-  .prize-lede-value.total { color: var(--gold); }
-  .prize-lede-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 2px; }
-
-  .prize-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
-  @media (max-width: 760px) { .prize-grid { grid-template-columns: 1fr; } }
-  .prize-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-  }
-  .prize-card-title {
-    font-family: "Teko", system-ui, sans-serif;
-    font-size: 21px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    margin-bottom: 2px;
-  }
-  .prize-card-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
-  .prize-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 13.5px;
-  }
-  .prize-row:last-of-type { border-bottom: none; }
-  .prize-row .amt { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
-  .prize-pool-total { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between; }
-  .prize-live {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-soft);
-  }
-  .prize-live-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .prize-live-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 3px 0; }
-  .prize-live-row .who { color: var(--text-primary); font-weight: 500; }
-  .prize-live-row .who .m { color: var(--text-muted); font-weight: 400; font-size: 11.5px; }
-  .prize-live-row .amt { font-family: "IBM Plex Mono", monospace; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  .cash-tag {
-    display: inline-flex;
-    align-items: center;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--gold);
-    background: var(--gold-wash);
-    padding: 2px 6px;
-    border-radius: 5px;
-    margin-left: 6px;
-  }
-
-  .prize-breakdown-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  .prize-breakdown-table td { padding: 8px 4px; font-size: 13.5px; border-bottom: 1px solid var(--border-soft); }
-  .prize-breakdown-table tr:last-child td { border-bottom: none; font-weight: 600; }
-  .prize-breakdown-table td.amt { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
-
-  .prize-tagline {
-    text-align: center;
-    padding: 26px 20px;
-    color: var(--text-secondary);
-    font-size: 14.5px;
-    line-height: 1.8;
-  }
-  .prize-tagline strong { color: var(--text-primary); }
+/* VOICE  playful terrace fanzine for five mates; loud, a bit cheeky
+   IDEA   a 90s football sticker album page: stickers, stamps, printed panels
+   PICTURE the captain of the week as a big tilted sticker with a points stamp
+   COLOUR sticker yellow #ffd60a ground, black ink, red #ff3b1f and blue #1f4bff as print colours
+   TYPE   Bowlby One for titles and numbers, DM Sans for text
+   LAYOUT masthead + countdown stamp; tabs; sticker + headline; table | results; player stickers; chart | team news; gameweek archive; fixtures | news */
+:root{color-scheme:light;--bg:#ffd60a;--ink:#111;--paper:#fffdf5;--muted:#4a4535;--red:#ff3b1f;--blue:#1f4bff;--green:#00a35a;--grid:#e9e3cf;--hi:#fff3b0;--c1:#ff3b1f;--c2:#1f4bff;--c3:#111;--c4:#00a35a;--c5:#a39a7c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(#00000014 1.2px,transparent 1.3px) 0 0/14px 14px;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:24px 8px}
+.top h1{font:400 clamp(30px,5vw,54px)/1 "Bowlby One",sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.stamp{border:3px solid var(--ink);background:var(--paper);padding:8px 14px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink);font-weight:700;font-size:14px}
+.cd{display:flex;gap:8px;margin-top:2px}.cd-part b{font:400 22px "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}.cd-part i{font-style:normal;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.tab{border:3px solid var(--ink);background:var(--paper);padding:8px 16px;font:400 16px "Bowlby One",sans-serif;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,.seg button:focus-visible,.gwtab:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-top:32px}
+.sticker{position:relative;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);padding:12px 12px 0;display:grid;justify-items:center}
+.sticker .hero-photo{width:100%;height:auto;display:block;background:linear-gradient(var(--blue),#5b7cff)}
+.sticker .noimg{width:100%;aspect-ratio:110/140;display:grid;place-items:center;font:400 90px "Bowlby One",sans-serif;color:#ffffffa0;background:linear-gradient(var(--blue),#5b7cff);border:0}
+.sticker .cap{font:400 22px "Bowlby One",sans-serif;padding:8px 0 10px;text-transform:uppercase;text-align:center}
+.sticker .pts{position:absolute;top:-18px;right:-18px;width:86px;height:86px;border-radius:50%;background:var(--red);color:#fff;border:3px solid var(--ink);display:grid;place-content:center;text-align:center;transform:rotate(10deg);font:400 30px/1 "Bowlby One",sans-serif}
+.sticker .pts small{font:700 12px "DM Sans",sans-serif}
+.hero h2{font:400 clamp(34px,5.5vw,64px)/1 "Bowlby One",sans-serif;margin:0;text-transform:uppercase;text-wrap:balance}
+.hero p{font-size:18px;max-width:52ch;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:var(--ink);color:var(--bg);padding:6px 12px;font-weight:700;border-radius:999px;font-size:15px;white-space:nowrap}
+.chip.r{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.panel{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px}
+h3{font:400 24px/1.05 "Bowlby One",sans-serif;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;padding:6px;border-bottom:3px solid var(--ink);font-size:13px;white-space:nowrap}
+.tbl td{padding:10px 6px;border-bottom:2px dashed var(--grid)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th.num{text-align:right}
+.strong{font:400 20px "Bowlby One",sans-serif}
+.c-pos{font:400 20px "Bowlby One",sans-serif;width:30px}
+.p1 td{background:var(--hi)}.p1 .c-pos{color:var(--red)}
+.team{display:block;font-weight:700}.mgr{display:block;font-size:13px;color:var(--muted)}
+.used{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.used span{font-size:11px;font-weight:700;border:1.5px solid var(--ink);padding:0 5px;border-radius:4px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0}
+.res,.fact,.flag{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:2px dashed var(--grid)}
+.photo{width:44px;height:56px;object-fit:cover;object-position:top;background:var(--bg);border:2px solid var(--ink);flex:none}
+.photo.sm{width:40px;height:50px}
+.noimg{display:grid;place-items:center;font-weight:700;font-size:13px}
+.res-body,.pl-body{flex:1;display:grid}
+.meta,.pl-body span,.who{font-size:13px;color:var(--muted)}
+.res-pts{display:grid;text-align:right}.res-pts b{font:400 26px/1 "Bowlby One",sans-serif}.res-pts span{font-size:12px;color:var(--muted);white-space:nowrap}
+.r1 .res-pts b{color:var(--red)}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.stickers .pl{background:var(--paper);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;justify-items:center;align-content:start;text-align:center;padding:10px 8px;gap:4px}
+.stickers .pl:nth-child(odd){transform:rotate(-1.5deg)}.stickers .pl:nth-child(even){transform:rotate(1.5deg)}
+.stickers .photo{width:72px;height:92px}
+.pl-stat{font:400 22px "Bowlby One",sans-serif;color:var(--red);white-space:nowrap}.pl-stat i{font:700 12px "DM Sans";color:var(--muted);margin-left:4px;font-style:normal}
+.pl-body b{font-weight:700}
+.chance{font:400 22px "Bowlby One",sans-serif;color:var(--red);white-space:nowrap}
+.fact>div{display:grid}.fact .k{font-size:12px;font-weight:700;color:var(--blue)}
+.seg{display:inline-flex;border:3px solid var(--ink)}
+.seg button{border:0;background:var(--paper);padding:6px 12px;font-weight:700;font-size:14px;min-height:40px}
+.seg button+button{border-left:3px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig{position:relative;height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"DM Sans",sans-serif}
+.gwtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;scroll-snap-type:x mandatory}
+.gwtab{flex:none;scroll-snap-align:start;border:3px solid var(--ink);background:var(--paper);min-width:52px;min-height:44px;font:400 16px "Bowlby One",sans-serif;box-shadow:3px 3px 0 var(--ink)}
+.gwtab[aria-selected=true]{background:var(--red);color:#fff}
+.gwtab.live::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:5px;vertical-align:middle}
+.fx{display:grid;grid-template-columns:6.5em minmax(0,1fr) 1.4em minmax(0,1fr);align-items:center;gap:6px;padding:6px 0;border-bottom:2px dashed var(--grid);font-weight:700}
+.fx-t{color:var(--muted);font-weight:400;font-size:13px}.fx-h{text-align:right}.fx-v{text-align:center;color:var(--red)}
+.badge{width:20px;height:20px;vertical-align:middle;object-fit:contain}.badge.noimg{display:none}
+.news ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.news-item a{display:grid;align-content:start;gap:6px;text-decoration:none;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;height:100%}
+.news-item a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.news-img{width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
+.news-src{font-size:13px;font-weight:700;color:var(--blue)}
+.news-t{font:400 18px/1.15 "Bowlby One",sans-serif}
+.news-s{font-size:14px;color:var(--muted)}
+.none{color:var(--muted)}
+section.band{margin-top:44px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-top:32px}
+.big .panel{display:grid;gap:2px}
+.big b{font:400 clamp(28px,4vw,40px)/1 "Bowlby One",sans-serif}
+.big .panel:last-child b{color:var(--red)}
+.big span{font-size:14px;color:var(--muted)}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:2px dashed var(--grid)}
+.prow .amt{font:400 18px "Bowlby One",sans-serif;white-space:nowrap}
+.prow.total{border-bottom:3px solid var(--ink);border-top:3px solid var(--ink);margin-top:6px}
+.prow.total .amt{color:var(--red)}
+.now{margin-top:14px;background:var(--hi);border:2px solid var(--ink);padding:8px 10px}
+.now .k{font-size:12px;font-weight:700;color:var(--blue)}
+.now .prow{border-bottom-color:#e8d98a}
+.scoring{display:flex;flex-wrap:wrap;gap:12px}
+.scoring div{border:3px solid var(--ink);background:var(--paper);padding:8px 14px;text-align:center;min-width:84px}
+.scoring b{display:block;font:400 28px "Bowlby One",sans-serif}
+.tagline{font:400 clamp(22px,3vw,30px)/1.15 "Bowlby One",sans-serif;text-transform:uppercase;margin:44px 0 0;max-width:24em}
+footer.wrap{padding-block:40px;font-size:13px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transform:none!important}}
+@media(max-width:900px){.grid,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:32px}.sticker{max-width:220px;margin:0 auto}.hide-s{display:none}.tbl{font-size:14px}.stamp{transform:none}}
 </style>
-
-<div class="wrap">
-  <header class="masthead">
-    <div class="masthead-title">
-      <span class="eyebrow">Tournament Table</span>
-      <h1 id="league-name">League</h1>
-    </div>
-    <div class="masthead-meta">
-      Gameweek <strong id="meta-gw">-</strong> of <strong id="meta-total-gw">38</strong><br />
-      Updated <strong id="meta-updated">-</strong>
-    </div>
-  </header>
-
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1 id="league">League</h1>
+    <div class="stamp" id="stamp" hidden>GW<span id="next-gw"></span> deadline · <span id="deadline"></span><div class="cd" id="countdown"></div></div>
+  </div>
   <nav class="tabs" role="tablist">
-    <button class="tab-btn" data-tab="leaderboard" role="tab" aria-selected="true">🏆 Leaderboard</button>
-    <button class="tab-btn" data-tab="rules" role="tab" aria-selected="false">💰 Rules &amp; Prizes</button>
+    <button class="tab" role="tab" id="tab-board" aria-controls="view-board">Leaderboard</button>
+    <button class="tab" role="tab" id="tab-rules" aria-controls="view-rules">Rules &amp; prizes</button>
   </nav>
+</header>
 
-  <div id="panel-leaderboard" class="tab-panel">
-    <section id="hero-section"></section>
-
-    <div class="section-head">
-      <h2>F1 Championship — Season Leaderboard</h2>
-      <span class="section-sub">Accumulated tournament points across all gameweeks</span>
+<main class="wrap">
+  <div id="view-board" role="tabpanel" aria-labelledby="tab-board">
+    <div class="hero">
+      <div class="sticker"><span id="hero-photo"></span><span class="cap" id="hero-cap"></span><span class="pts"><span id="hero-pts"></span><small>pts</small></span></div>
+      <div>
+        <h2 id="headline"></h2>
+        <p id="standfirst"></p>
+        <div class="chips" id="hero-chips"></div>
+      </div>
     </div>
-    <div class="board"><table id="board-table"></table></div>
 
-    <div class="section-head">
-      <h2>Season Progression</h2>
-      <span class="section-sub">Cumulative points tally by gameweek</span>
+    <div class="grid">
+      <div class="panel"><h3>The table</h3><p class="sub" id="scoring-note"></p><div id="standings"></div></div>
+      <div class="panel"><h3>GW<span id="gw-now"></span> scores</h3><p class="sub" id="gw-now-state"></p><ul id="results-now"></ul></div>
     </div>
-    <div class="chart-card" id="chart-card"></div>
 
-    <div class="section-head">
-      <h2>Gameweek by Gameweek</h2>
-      <span class="section-sub">Pick a gameweek</span>
+    <section class="band"><h3>Hot right now</h3><p class="sub">Best form over the last 30 days, every FPL manager.</p><ul class="stickers" id="form"></ul></section>
+    <section class="band"><h3>Everyone's buying</h3><p class="sub">Most transferred in this gameweek.</p><ul class="stickers" id="tin"></ul></section>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="head"><h3>Title race</h3>
+          <div class="seg" role="group" aria-label="Chart points"><button id="mode-t" aria-pressed="true">Tournament</button><button id="mode-f" aria-pressed="false">FPL points</button></div>
+        </div>
+        <p class="sub" id="race-sub">Cumulative tournament points by gameweek.</p>
+        <div class="fig" id="race"><svg role="img" aria-label="Cumulative points chart"></svg></div>
+      </div>
+      <div class="panel"><h3>Physio's room</h3><p class="sub">Flagged players in our squads.</p><ul id="flags"></ul>
+        <h3 style="margin-top:22px">Bargain bin</h3><p class="sub">In-form players at £5.5m or less.</p><ul id="budget"></ul></div>
     </div>
-    <div id="gw-list"></div>
+
+    <section class="band panel">
+      <h3>Gameweek archive</h3><p class="sub">Every gameweek's scores, captains, chips and banter.</p>
+      <div class="gwtabs" role="tablist" id="gwtabs" aria-label="Gameweek"></div>
+      <div class="grid" style="margin-top:16px"><ul id="gw-results"></ul><div><h3 style="font-size:20px">Banter board</h3><ul id="gw-facts"></ul></div></div>
+    </section>
+
+    <div class="grid">
+      <div class="panel"><h3>GW<span class="next-gw2"></span> fixtures</h3><p class="sub">Malaysia time.</p><ul id="fixtures"></ul></div>
+      <section class="news"><h3>Read all about it</h3><ul id="news"></ul></section>
+    </div>
   </div>
 
-  <div id="panel-rules" class="tab-panel" hidden>
-    <div class="section-head" style="margin-top:28px">
-      <h2>Rules &amp; Prizes</h2>
-      <span class="section-sub">No Guestlist League — FPL 2026/27</span>
-    </div>
-    <div id="rules-content"></div>
+  <div id="view-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+    <div class="big" id="money"></div>
+    <section class="band"><h3>Weekly scoring</h3><p class="sub">Tournament points for where you finish each gameweek.</p><div class="scoring" id="scoring"></div></section>
+    <div class="grid3" id="pots"></div>
+    <div class="grid"><div class="panel"><h3>Total prize breakdown</h3><div id="breakdown"></div></div><div class="panel"><h3>How it works</h3><p style="margin:0">Same FPL teams, three ways to win money. The FPL league pays out on total points after GW38. The F1 championship pays out on our own weekly points table. And every gameweek, the top two scores take cash. Even if your season's gone, there's still something to play for every week.</p></div></div>
+    <p class="tagline">May the best manager win.</p>
   </div>
-
-  <footer>
-    <span>Source data: official Fantasy Premier League API, league <span id="foot-league-id"></span>.</span>
-    <span>Auto-refreshes every 10 minutes during live matches, backing off between gameweeks.</span>
-  </footer>
-</div>
+</main>
+<footer class="wrap" id="foot"></footer>
 
 <script id="fpl-raw-data" type="application/json">__FPL_DATA_JSON__</script>
+<script id="fpl-extras" type="application/json">__FPL_EXTRAS_JSON__</script>
 <script>
-(function () {
-  var DATA = JSON.parse(document.getElementById("fpl-raw-data").textContent);
-  var SERIES_COLORS_VAR = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5"];
+{
+const DATA = JSON.parse(document.getElementById("fpl-raw-data").textContent);
+let EXTRAS = {};
+try { EXTRAS = JSON.parse(document.getElementById("fpl-extras").textContent); } catch (e) {}
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rm = (n) => "RM" + Number(n || 0).toLocaleString("en-MY", { maximumFractionDigits: 0 });
+const pts = (n) => (Number.isInteger(n) ? String(n) : Number(n).toFixed(1));
+const initials = (s) => String(s || "").split(/[\s.]+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+const fmtDate = (iso, o) => new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", ...o });
+const ago = (iso) => { const h = Math.round((Date.now() - new Date(iso)) / 36e5); return h < 1 ? "just now" : h < 24 ? `${h}h ago` : `${Math.round(h / 24)}d ago`; };
+const CHIP = { bboost: "Bench Boost", "3xc": "Triple Captain", freehit: "Free Hit", wildcard: "Wildcard", manager: "Assistant Manager" };
+const CHIP_SHORT = { bboost: "BB", "3xc": "TC", freehit: "FH", wildcard: "WC", manager: "AM" };
 
-  function esc(s) {
-    if (s === null || s === undefined) return "";
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-  function cssVar(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  }
-  function fmtNum(n) {
-    if (n === null || n === undefined) return "-";
-    var r = Math.round(n * 100) / 100;
-    return r % 1 === 0 ? String(r) : r.toFixed(2);
-  }
-  function fmtRM(n) {
-    if (!n) return "RM0";
-    var r = Math.round(n * 100) / 100;
-    return "RM" + (r % 1 === 0 ? String(r) : r.toFixed(2));
-  }
-  function fmtDate(iso) {
-    if (!iso) return "-";
-    var d = new Date(iso);
-    return d.toLocaleString(undefined, {
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }
-  function ordinal(n) {
-    var s = ["th", "st", "nd", "rd"], v = n % 100;
-    return n + (s[(v - 20) % 10] || s[v] || s[0]);
-  }
+// Player photos and badges: newer Premier League path first, then the older one, then initials.
+const photoUrls = (c) => [`https://resources.premierleague.com/premierleague25/photos/players/110x140/${c}.png`, `https://resources.premierleague.com/premierleague/photos/players/110x140/p${c}.png`];
+const badgeUrls = (c) => [`https://resources.premierleague.com/premierleague25/badges/${c}.svg`, `https://resources.premierleague.com/premierleague/badges/70/t${c}.png`];
+const img = (u, alt, cls, label) => `<img class="${cls}" src="${esc(u[0])}" data-alt="${esc(u.slice(1).join("|"))}" data-label="${esc(label)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`;
+const BYNAME = EXTRAS.players_by_name || {};
+const photo = (name, cls = "photo", code = BYNAME[name]?.code) => (code ? img(photoUrls(code), name, cls, initials(name)) : `<span class="${cls} noimg">${esc(initials(name))}</span>`);
+const badge = (c, n) => (c ? img(badgeUrls(c), n, "badge", n) : "");
+document.addEventListener("error", (ev) => {
+  const el = ev.target;
+  if (!(el instanceof HTMLImageElement) || !el.dataset.label) return;
+  const rest = (el.dataset.alt || "").split("|").filter(Boolean);
+  if (rest.length) { el.dataset.alt = rest.slice(1).join("|"); el.src = rest[0]; return; }
+  const s = document.createElement("span");
+  s.className = el.className + " noimg";
+  s.textContent = el.dataset.label;
+  el.replaceWith(s);
+}, true);
 
-  // ---------- Header ----------
-  document.title = DATA.league_name;
-  document.getElementById("league-name").textContent = DATA.league_name;
-  document.getElementById("meta-gw").textContent = DATA.current_event;
-  document.getElementById("meta-total-gw").textContent = DATA.total_events;
-  document.getElementById("meta-updated").textContent = fmtDate(DATA.generated_at);
-  document.getElementById("foot-league-id").textContent = "#" + DATA.league_id;
+const board = DATA.leaderboard || [];
+const gws = [...(DATA.gameweeks || [])].sort((a, b) => b.gw - a.gw);
+const latest = gws.find((g) => g.entries.some((e) => e.gw_points > 0)) || gws[0];
+const scoring = DATA.scoring_table || {};
 
-  var board = DATA.leaderboard || [];
+// ---------- Header ----------
+$("league").textContent = DATA.league_name;
+const next = (EXTRAS.deadlines || []).find((d) => d.is_next);
+if (next) {
+  $("stamp").hidden = false;
+  $("next-gw").textContent = next.gw;
+  document.querySelectorAll(".next-gw2").forEach((e) => (e.textContent = next.gw));
+  $("deadline").textContent = fmtDate(next.deadline, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const tick = () => {
+    let s = Math.max(0, Math.floor((new Date(next.deadline) - Date.now()) / 1000));
+    const parts = [["d", 86400], ["h", 3600], ["m", 60], ["s", 1]].map(([u, k]) => { const v = Math.floor(s / k); s -= v * k; return [u, v]; });
+    $("countdown").innerHTML = parts.map(([u, v]) => `<span class="cd-part"><b>${String(v).padStart(2, "0")}</b><i>${u}</i></span>`).join("");
+  };
+  tick(); setInterval(tick, 1000);
+}
 
-  // ---------- Hero ----------
-  (function renderHero() {
-    var el = document.getElementById("hero-section");
-    if (!board.length) {
-      el.innerHTML = '<div class="empty-note">No results yet — check back once gameweek 1 kicks off.</div>';
-      return;
-    }
-    var leader = board[0];
-    var second = board[1];
-    var margin = second ? fmtNum(leader.tournament_points - second.tournament_points) : null;
+// ---------- Hero ----------
+if (board.length && latest) {
+  const [lead, second] = board;
+  const gap = lead.tournament_points - (second ? second.tournament_points : 0);
+  const top = [...latest.entries].sort((a, b) => b.gw_points - a.gw_points)[0];
+  $("hero-photo").innerHTML = photo(top.captain, "photo hero-photo");
+  $("hero-cap").textContent = top.captain;
+  $("hero-pts").textContent = top.gw_points;
+  $("headline").textContent = gap === 0 ? `${lead.team_name} and ${second.team_name} level at the top` : gap <= 3 ? `${lead.team_name} hang on at the top` : `${lead.team_name} pull clear at the top`;
+  $("standfirst").innerHTML = latest.finished
+    ? `Gameweek ${latest.gw} belonged to <b>${esc(top.team_name)}</b> on ${top.gw_points} points, captained by ${esc(top.captain)}.`
+    : `Gameweek ${latest.gw} is still being played: <b>${esc(top.team_name)}</b> lead the week on ${top.gw_points} points.`;
+  if (second) $("standfirst").innerHTML += ` Up top, ${esc(second.team_name)} ${gap <= 3 ? "are breathing down their necks" : "have work to do"}.`;
+  $("hero-chips").innerHTML = [
+    `<span class="chip r">Gap: ${pts(gap)}</span>`,
+    `<span class="chip">Leader on ${pts(lead.tournament_points)}</span>`,
+    `<span class="chip">Updated ${esc(fmtDate(DATA.generated_at, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}</span>`,
+  ].join("");
+}
 
-    el.innerHTML =
-      '<div class="hero">' +
-      '<div class="leader-card">' +
-      '<div class="leader-label">In the Lead</div>' +
-      '<div class="leader-name">' + esc(leader.team_name) + "</div>" +
-      '<div class="leader-manager">' + esc(leader.manager_name) + "</div>" +
-      '<div class="leader-stats">' +
-      '<div><div class="leader-stat-value">' + fmtNum(leader.tournament_points) + '</div><div class="leader-stat-label">Tournament pts</div></div>' +
-      '<div><div class="leader-stat-value">' + fmtNum(leader.gw_wins) + '</div><div class="leader-stat-label">GW wins</div></div>' +
-      '<div><div class="leader-stat-value">' + esc(leader.fpl_total_points) + '</div><div class="leader-stat-label">FPL points</div></div>' +
-      "</div>" +
-      (margin !== null
-        ? '<div class="margin-note">Leading ' + esc(second.team_name) + " by <b>" + margin + "</b> point" + (margin == 1 ? "" : "s") + ".</div>"
-        : "") +
-      "</div>" +
-      "</div>";
-  })();
+// ---------- Standings ----------
+$("scoring-note").textContent = Object.values(scoring).join(", ") + " points for each weekly finish. Ties share the points.";
+const latestPts = Object.fromEntries((latest?.entries || []).map((e) => [e.entry_id, e.gw_points]));
+$("standings").innerHTML = `<div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">GW${latest?.gw ?? ""}</th><th class="num hide-s">Wins</th><th class="num hide-s">FPL</th><th class="num">Won</th></tr></thead><tbody>${
+  board.map((r) => `<tr class="p${r.position}"><td class="c-pos">${r.position}</td>
+    <td><span class="team">${esc(r.team_name)}</span><span class="mgr">${esc(r.manager_name)}</span>${r.chips_used?.length ? `<span class="used" title="Chips used">${r.chips_used.map((c) => `<span>${esc(CHIP_SHORT[c] || c)}</span>`).join("")}</span>` : ""}</td>
+    <td class="num strong">${pts(r.tournament_points)}</td><td class="num">${esc(latestPts[r.entry_id] ?? "")}</td>
+    <td class="num hide-s">${pts(r.gw_wins)}</td><td class="num hide-s">${r.fpl_total_points}</td><td class="num">${rm(r.weekly_cash_won)}</td></tr>`).join("")
+}</tbody></table></div>`;
 
-  // ---------- Leaderboard table ----------
-  (function renderBoard() {
-    var t = document.getElementById("board-table");
-    if (!board.length) { t.parentElement.innerHTML = '<div class="empty-note">No standings yet.</div>'; return; }
-    var maxGw = Math.max.apply(null, board.map(function (b) { return b.gw_history.length; }));
-    var maxSpark = Math.max.apply(null, board.map(function (b) { return Math.max.apply(null, b.gw_history.concat([1])); }));
+// ---------- Gameweek results and facts ----------
+function resultsHtml(g) {
+  return [...g.entries].sort((a, b) => b.gw_points - a.gw_points).map((e, i) => `<li class="res r${i + 1}">${photo(e.captain, "photo cap")}
+    <div class="res-body"><span class="team">${esc(e.team_name)}</span>
+    <span class="meta">C: ${esc(e.captain)}${e.chip ? ` · ${esc(CHIP[e.chip] || e.chip)}` : ""}${e.transfer_cost ? ` · −${e.transfer_cost} hit` : ""}${e.points_on_bench ? ` · ${e.points_on_bench} on bench` : ""}</span></div>
+    <div class="res-pts"><b>${e.gw_points}</b><span>+${pts(e.tournament_points)}${e.cash_prize ? ` · ${rm(e.cash_prize)}` : ""}</span></div></li>`).join("");
+}
+function factsHtml(g) {
+  const f = g.fun_facts || {};
+  const rows = [
+    f.best_player && ["Player of the week", `${f.best_player.name}, ${f.best_player.points} pts`, f.best_player.team, f.best_player.name],
+    f.best_captain && ["Best captain", `${f.best_captain.name}, ${f.best_captain.points} pts`, f.best_captain.team, f.best_captain.name],
+    f.top_differential && ["Top differential", `${f.top_differential.name}, ${f.top_differential.points} pts`, f.top_differential.team, f.top_differential.name],
+    f.worst_starter && ["Blank of the week", `${f.worst_starter.name}, ${f.worst_starter.points} pts`, f.worst_starter.team, f.worst_starter.name],
+    f.biggest_bench_waste && ["Left on the bench", `${f.biggest_bench_waste.points} pts`, f.biggest_bench_waste.team, null],
+    f.most_popular_captain && ["Most popular captain", f.most_popular_captain.name, `${f.most_popular_captain.count} managers`, f.most_popular_captain.name],
+    f.closest_margin && ["Closest finish", `${f.closest_margin.gap} pts`, `${f.closest_margin.leader} over ${f.closest_margin.chaser}`, null],
+    f.hits_taken?.length && ["Hits taken", f.hits_taken.map((h) => `${h.team} (−${h.cost})`).join(", "), "", null],
+  ].filter(Boolean);
+  return rows.map(([k, v, who, nm]) => `<li class="fact">${nm ? photo(nm, "photo sm") : `<span class="photo sm noimg">${esc(initials(who))}</span>`}<div><span class="k">${esc(k)}</span><b>${esc(v)}</b><span class="who">${esc(who)}</span></div></li>`).join("") || `<li class="fact none">No stats for this gameweek yet.</li>`;
+}
+if (latest) {
+  $("gw-now").textContent = latest.gw;
+  $("gw-now-state").textContent = latest.finished ? "Final scores." : "Live: scores and cash are provisional until the gameweek finishes.";
+  $("results-now").innerHTML = resultsHtml(latest);
+}
+const played = gws.filter((g) => g.entries.some((e) => e.gw_points > 0));
+$("gwtabs").innerHTML = played.map((g) => `<button class="gwtab${g.is_live ? " live" : ""}" role="tab" data-gw="${g.gw}" aria-selected="false">${g.gw}</button>`).join("");
+function selectGw(n) {
+  const g = played.find((x) => x.gw === n);
+  if (!g) return;
+  document.querySelectorAll(".gwtab").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.gw === n)));
+  $("gw-results").innerHTML = resultsHtml(g);
+  $("gw-facts").innerHTML = factsHtml(g);
+}
+$("gwtabs").addEventListener("click", (e) => { const b = e.target.closest(".gwtab"); if (b) selectGw(+b.dataset.gw); });
+if (played.length) selectGw(played[0].gw);
 
-    var head =
-      "<thead><tr>" +
-      '<th>#</th><th>Team</th><th class="num">Form</th>' +
-      '<th class="num">GW Wins</th><th class="num">FPL Pts</th><th class="num">Tournament Pts</th><th class="num">Cash Won</th>' +
-      "</tr></thead>";
+// ---------- Player lists ----------
+const sticker = (p, stat) => `<li class="pl">${photo(p.name, "photo", p.code)}<div class="pl-body"><b>${esc(p.name)}</b><span>${esc(p.team)} · ${esc(p.pos)} · £${p.price.toFixed(1)}m</span></div><span class="pl-stat">${stat}</span></li>`;
+const emptyLi = (t) => `<li class="none">${t}</li>`;
+$("form").innerHTML = (EXTRAS.form_players || []).slice(0, 6).map((p) => sticker(p, `${p.form.toFixed(1)}<i>form</i>`)).join("") || emptyLi("Player form appears after the next refresh.");
+$("tin").innerHTML = (EXTRAS.transfers_in || []).slice(0, 6).map((p) => sticker(p, `${Math.round(p.transfers_in_event / 1000)}k<i>in</i>`)).join("") || emptyLi("Transfer trends appear after the next refresh.");
+$("budget").innerHTML = (EXTRAS.budget_picks || []).map((p) => `<li class="fact">${photo(p.name, "photo sm", p.code)}<div class="pl-body"><b>${esc(p.name)}</b><span>${esc(p.team)} · ${esc(p.pos)} · £${p.price.toFixed(1)}m</span></div><span class="pl-stat" style="margin-left:auto">${p.form.toFixed(1)}<i>form</i></span></li>`).join("") || emptyLi("No data yet.");
+$("flags").innerHTML = (EXTRAS.league_flags || []).map((p) => `<li class="flag">${photo(p.name, "photo sm", p.code)}<div class="pl-body"><b>${esc(p.name)}</b><span>${esc(p.news)}</span><span class="who">Owned by ${esc(p.owned_by.join(", "))}</span></div><span class="chance">${p.chance ?? 0}%</span></li>`).join("") || emptyLi("Clean bill of health: no flagged players in our squads.");
+$("fixtures").innerHTML = (EXTRAS.fixtures || []).map((f) => `<li class="fx"><span class="fx-t">${esc(fmtDate(f.kickoff, { weekday: "short", hour: "2-digit", minute: "2-digit" }))}</span><span class="fx-h">${esc(f.home)} ${badge(f.home_code, f.home)}</span><span class="fx-v">v</span><span class="fx-a">${badge(f.away_code, f.away)} ${esc(f.away)}</span></li>`).join("") || emptyLi("Fixtures appear after the next refresh.");
+$("news").innerHTML = (EXTRAS.news || []).slice(0, 6).map((n) => `<li class="news-item"><a href="${esc(n.link)}" target="_blank" rel="noopener">${n.image ? `<img class="news-img" src="${esc(n.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<span class="news-src">${esc(n.source)}${n.published ? ` · ${esc(ago(n.published))}` : ""}</span><b class="news-t">${esc(n.title)}</b>${n.summary ? `<span class="news-s">${esc(n.summary.length > 140 ? n.summary.slice(0, 140).replace(/\s\S*$/, "") + "…" : n.summary)}</span>` : ""}</a></li>`).join("") || emptyLi("Headlines appear after the next refresh.");
 
-    var rows = board
-      .map(function (row) {
-        var spark = row.gw_history
-          .map(function (v) {
-            var h = Math.max(3, Math.round((v / maxSpark) * 20));
-            return '<i style="height:' + h + 'px" title="GW pts ' + fmtNum(v) + '"></i>';
-          })
-          .join("");
-        var chips = (row.chips_used || [])
-          .map(function (c) { return '<span class="chip-tag">' + esc(c) + "</span>"; })
-          .join("");
-        return (
-          '<tr class="' + (row.position === 1 ? "is-leader" : "") + '">' +
-          '<td><span class="pos-badge ' + (row.position === 1 ? "p1" : "") + '">' + row.position + "</span></td>" +
-          '<td><div class="team-cell"><div><span class="team-name">' + esc(row.team_name) + "</span>" + chips +
-          '<span class="manager-name">' + esc(row.manager_name) + "</span></div></div></td>" +
-          '<td class="num"><span class="spark">' + spark + "</span></td>" +
-          '<td class="num">' + fmtNum(row.gw_wins) + "</td>" +
-          '<td class="num">' + esc(row.fpl_total_points) + "</td>" +
-          '<td class="num" style="font-weight:600">' + fmtNum(row.tournament_points) + "</td>" +
-          '<td class="num" style="color:var(--gold)">' + fmtRM(row.weekly_cash_won) + "</td>" +
-          "</tr>"
-        );
-      })
-      .join("");
+// ---------- Race chart ----------
+let mode = "gw_history";
+const svg = $("race").querySelector("svg");
+function drawRace() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H || !board.length) return;
+  const lines = board.map((r) => { let t = 0; return { name: r.team_name, pos: r.position, s: (r[mode] || []).map((p) => (t += p)) }; });
+  const n = Math.max(...lines.map((l) => l.s.length));
+  if (!n) { svg.innerHTML = ""; return; }
+  const top = Math.max(...lines.map((l) => l.s[l.s.length - 1] || 0));
+  const stepV = top > 400 ? 200 : top > 150 ? 50 : top > 60 ? 20 : 10;
+  const max = Math.ceil(top / stepV) * stepV || stepV;
+  const narrow = W < 520;
+  const m = { t: 14, r: narrow ? 96 : 176, b: 28, l: 40 };
+  const x = (i) => m.l + (n === 1 ? 0.5 : i / (n - 1)) * (W - m.l - m.r);
+  const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
+  let o = "";
+  for (let v = 0; v <= max; v += stepV) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="var(--muted)" font-size="12">${v}</text>`;
+  for (let i = 0; i < n; i += narrow ? 3 : 1) o += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="12">${narrow ? "" : "GW"}${i + 1}</text>`;
+  const ends = [];
+  [...lines].reverse().forEach((l) => {
+    if (!l.s.length) return;
+    const c = `var(--c${l.pos})`, w = l.pos === 1 ? 4 : 2.5, k = l.s.length - 1;
+    o += `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${l.s.map((v, i) => `${x(i)},${y(v)}`).join(" ")}"/><circle cx="${x(k)}" cy="${y(l.s[k])}" r="${w + 1.5}" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    ends.push({ x: x(k), y: y(l.s[k]), c, t: `${narrow ? l.name.slice(0, 7).trim() : l.name} ${pts(l.s[k])}` });
+  });
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+  ends.forEach((e) => (o += `<text x="${e.x + 10}" y="${e.y + 4}" fill="${e.c}" font-size="13" font-weight="700" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px">${esc(e.t)}</text>`));
+  svg.innerHTML = o;
+}
+const raceObserver = new ResizeObserver(drawRace);
+raceObserver.observe(svg);
+[["mode-t", "gw_history", "Cumulative tournament points by gameweek."], ["mode-f", "fpl_gw_history", "Cumulative FPL points by gameweek."]].forEach(([id, field, sub]) => {
+  $(id).addEventListener("click", () => {
+    mode = field;
+    $("mode-t").setAttribute("aria-pressed", String(id === "mode-t"));
+    $("mode-f").setAttribute("aria-pressed", String(id === "mode-f"));
+    $("race-sub").textContent = sub;
+    drawRace();
+  });
+});
 
-    t.innerHTML = head + "<tbody>" + rows + "</tbody>";
-  })();
+// ---------- Rules & prizes ----------
+const P = DATA.prizes || {};
+const fplStand = DATA.fpl_league_standings || [];
+const lastDone = gws.find((g) => g.finished);
+$("money").innerHTML = [[board.length, "Players"], [rm(P.season_entry_per_player), "Season entry each"], [rm(P.weekly_pot_per_player), "Weekly pot each"], [rm(P.total_season_prize_money), "Total prize money"]]
+  .map(([v, k]) => `<div class="panel"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+$("scoring").innerHTML = Object.entries(scoring).map(([k, v]) => `<div><b>${esc(v)}</b>${esc(k)}</div>`).join("");
+const prow = (a, b, cls = "") => `<div class="prow ${cls}"><span>${a}</span><span class="amt">${b}</span></div>`;
+const places = ["Champion", "Runner-up", "Third place"];
+const nowRows = (list, key) => list.filter((s) => s.position <= 3).map((s) => prow(`${s.position}. ${esc(s.team_name)}`, rm(s[key]))).join("");
+$("pots").innerHTML = [
+  `<div class="panel"><h3>FPL league</h3><p class="sub">Total FPL points after GW38.</p>${(P.fpl_league_prizes || []).map((a, i) => prow(places[i], rm(a))).join("")}${prow("Prize pool", rm(P.fpl_league_pool), "total")}<div class="now"><span class="k">If it ended today</span>${nowRows(fplStand, "prize")}</div></div>`,
+  `<div class="panel"><h3>Weekly cash</h3><p class="sub">${rm(P.weekly_pool_per_gw)} collected every gameweek.</p>${prow("Highest score", rm(P.weekly_prizes?.[0]))}${prow("2nd highest", rm(P.weekly_prizes?.[1]))}${prow("To the F1 pool", rm(P.f1_pool_contribution_per_gw))}${prow("Paid over 38 GWs", rm(P.weekly_cash_pool_total), "total")}<div class="now"><span class="k">${lastDone ? `GW${lastDone.gw} winners` : "Winners"}</span>${lastDone ? lastDone.entries.filter((e) => e.cash_prize > 0).map((e) => prow(esc(e.team_name), rm(e.cash_prize))).join("") : prow("No gameweek finished yet", "")}</div></div>`,
+  `<div class="panel"><h3>F1 championship</h3><p class="sub">Our own weekly points table.</p>${(P.f1_championship_prizes || []).map((a, i) => prow(places[i], rm(a))).join("")}${prow("Prize pool", rm(P.f1_championship_pool), "total")}<div class="now"><span class="k">If it ended today</span>${nowRows(board, "f1_prize")}</div></div>`,
+].join("");
+$("breakdown").innerHTML = prow("FPL league", rm(P.fpl_league_pool)) + prow("F1 championship", rm(P.f1_championship_pool)) + prow("Weekly cash prizes", rm(P.weekly_cash_pool_total)) + prow("Total", rm(P.total_season_prize_money), "total");
 
-  // ---------- Progression chart ----------
-  (function renderChart() {
-    var card = document.getElementById("chart-card");
-    if (!board.length || !board[0].gw_history.length) {
-      card.innerHTML = '<div class="empty-note">Chart will appear once a gameweek has finished.</div>';
-      return;
-    }
+$("foot").textContent = `Data from the official Fantasy Premier League API, league ${DATA.league_id}. Player photos from the Premier League. News from Fantasy Football Scout and BBC Sport.`;
 
-    var colors = board.map(function (_, i) { return cssVar(SERIES_COLORS_VAR[i % SERIES_COLORS_VAR.length]); });
-    var MODES = [
-      { key: "tournament", label: "Tournament Points", field: "gw_history" },
-      { key: "fpl", label: "FPL Points", field: "fpl_gw_history" },
-    ];
-
-    card.innerHTML =
-      '<div class="chart-toggle" role="tablist">' +
-      MODES.map(function (m, i) {
-        return (
-          '<button class="chart-toggle-btn" data-mode="' + m.key + '" role="tab" aria-selected="' +
-          (i === 0 ? "true" : "false") + '">' + esc(m.label) + "</button>"
-        );
-      }).join("") +
-      "</div>" +
-      '<div id="chart-body"></div>';
-
-    function draw(modeKey) {
-      var mode = MODES.filter(function (m) { return m.key === modeKey; })[0] || MODES[0];
-      var body = document.getElementById("chart-body");
-      var numGw = (board[0][mode.field] || []).length;
-      if (numGw < 1) {
-        body.innerHTML = '<div class="empty-note">No data for this view yet.</div>';
-        return;
-      }
-
-      var legend =
-        '<div class="legend">' +
-        board
-          .map(function (row, i) {
-            return (
-              '<div class="legend-item"><span class="legend-swatch" style="background:' +
-              colors[i] +
-              '"></span>' +
-              esc(row.team_name) +
-              "</div>"
-            );
-          })
-          .join("") +
-        "</div>";
-
-      // cumulative series for the selected mode
-      var series = board.map(function (row) {
-        var cum = 0;
-        return (row[mode.field] || []).map(function (v) {
-          cum += v;
-          return cum;
-        });
-      });
-      var maxY = Math.max.apply(null, series.map(function (s) { return s[s.length - 1]; }).concat([1]));
-
-      var W = 1000, H = 300, padL = 40, padR = 16, padT = 16, padB = 30;
-      var plotW = W - padL - padR, plotH = H - padT - padB;
-      function xAt(i) { return numGw === 1 ? padL + plotW / 2 : padL + (i / (numGw - 1)) * plotW; }
-      function yAt(v) { return padT + plotH - (v / maxY) * plotH; }
-
-      var gridLines = "";
-      var ySteps = 4;
-      for (var g = 0; g <= ySteps; g++) {
-        var val = (maxY / ySteps) * g;
-        var y = yAt(val);
-        gridLines +=
-          '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--border-soft)" stroke-width="1" />' +
-          '<text x="' + (padL - 8) + '" y="' + (y + 3) + '" text-anchor="end" font-size="10" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">' + Math.round(val) + "</text>";
-      }
-      var xLabels = "";
-      for (var i = 0; i < numGw; i++) {
-        if (numGw > 12 && i % Math.ceil(numGw / 12) !== 0 && i !== numGw - 1) continue;
-        xLabels +=
-          '<text x="' + xAt(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="IBM Plex Mono, monospace">GW' + (i + 1) + "</text>";
-      }
-
-      var paths = series
-        .map(function (s, si) {
-          var line = "";
-          if (s.length > 1) {
-            var d = s
-              .map(function (v, i) { return (i === 0 ? "M" : "L") + xAt(i) + "," + yAt(v); })
-              .join(" ");
-            line = '<path d="' + d + '" fill="none" stroke="' + colors[si] + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />';
-          }
-          var lastIdx = s.length - 1;
-          var endpoint =
-            '<circle cx="' + xAt(lastIdx) + '" cy="' + yAt(s[lastIdx]) + '" r="4.5" fill="' + colors[si] + '" stroke="var(--surface)" stroke-width="1.5" />';
-          return line + endpoint;
-        })
-        .join("");
-
-      // invisible hover targets, one per gameweek column
-      var hoverCols = "";
-      for (var hi = 0; hi < numGw; hi++) {
-        hoverCols +=
-          '<rect data-gwidx="' + hi + '" x="' + (xAt(hi) - plotW / Math.max(numGw, 1) / 2) + '" y="' + padT + '" width="' + (plotW / Math.max(numGw, 1)) + '" height="' + plotH + '" fill="transparent" class="hover-col" />';
-      }
-
-      body.innerHTML =
-        legend +
-        '<div class="chart-svg-wrap">' +
-        '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:auto" id="chart-svg">' +
-        gridLines +
-        paths +
-        xLabels +
-        '<g id="hover-marks"></g>' +
-        hoverCols +
-        "</svg>" +
-        '<div class="chart-tooltip" id="chart-tooltip"></div>' +
-        "</div>";
-
-      var svg = document.getElementById("chart-svg");
-      var tooltip = document.getElementById("chart-tooltip");
-      var hoverMarks = document.getElementById("hover-marks");
-      var wrap = body.querySelector(".chart-svg-wrap");
-
-      function showTip(idx) {
-        var rows = board
-          .map(function (row, si) {
-            return (
-              '<div class="tt-row"><span><span class="tt-dot" style="background:' +
-              colors[si] +
-              '"></span>' +
-              esc(row.team_name) +
-              '</span><span class="tt-val">' +
-              fmtNum(series[si][idx]) +
-              "</span></div>"
-            );
-          })
-          .join("");
-        tooltip.innerHTML = '<div class="tt-gw">Gameweek ' + (idx + 1) + "</div>" + rows;
-        tooltip.classList.add("visible");
-
-        var pt = svg.createSVGPoint();
-        pt.x = xAt(idx);
-        pt.y = padT;
-        var ctm = svg.getScreenCTM();
-        var screenPt = pt.matrixTransform(ctm);
-        var wrapRect = wrap.getBoundingClientRect();
-        var left = screenPt.x - wrapRect.left;
-        var maxLeft = wrapRect.width - 150;
-        tooltip.style.left = Math.min(Math.max(left - 65, 0), Math.max(maxLeft, 0)) + "px";
-        tooltip.style.top = "4px";
-
-        hoverMarks.innerHTML =
-          '<line x1="' + xAt(idx) + '" y1="' + padT + '" x2="' + xAt(idx) + '" y2="' + (H - padB) + '" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />' +
-          series
-            .map(function (s, si) {
-              return '<circle cx="' + xAt(idx) + '" cy="' + yAt(s[idx]) + '" r="4" fill="' + colors[si] + '" stroke="var(--surface)" stroke-width="1.5" />';
-            })
-            .join("");
-      }
-      function hideTip() {
-        tooltip.classList.remove("visible");
-        hoverMarks.innerHTML = "";
-      }
-      svg.querySelectorAll(".hover-col").forEach(function (rect) {
-        rect.addEventListener("mouseenter", function () { showTip(parseInt(rect.getAttribute("data-gwidx"), 10)); });
-        rect.addEventListener("mouseleave", hideTip);
-      });
-    }
-
-    card.querySelectorAll(".chart-toggle-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        card.querySelectorAll(".chart-toggle-btn").forEach(function (bb) {
-          bb.setAttribute("aria-selected", bb === b ? "true" : "false");
-        });
-        draw(b.getAttribute("data-mode"));
-      });
-    });
-
-    draw(MODES[0].key);
-  })();
-
-  // ---------- Gameweek cards ----------
-  (function renderGws() {
-    var mount = document.getElementById("gw-list");
-    var gws = DATA.gameweeks || []; // most recent first
-    if (!gws.length) {
-      mount.innerHTML = '<div class="empty-note">No gameweeks played yet.</div>';
-      return;
-    }
-
-    function buildPanel(gw, isDefault) {
-      var statusHtml = gw.is_live
-        ? '<span class="status-pill live"><span class="live-dot"></span>Live</span>'
-        : gw.finished
-        ? '<span class="status-pill done">Full time</span>'
-        : '<span class="status-pill done">Upcoming</span>';
-
-      var rows = gw.entries
-        .map(function (e, i) {
-          var medalClass = i === 0 ? "m1" : "";
-          var chip = e.chip ? '<span class="chip-tag">' + esc(e.chip) + "</span>" : "";
-          var capText = e.captain ? '<span class="cap-tag"><b>' + esc(e.captain) + "</b> (C)</span>" : "";
-          // Cash is only ever shown once the gameweek has actually finished -
-          // a live GW's leader hasn't won anything yet.
-          var cashCell = gw.finished
-            ? (e.cash_prize ? '<span class="cash-tag">' + fmtRM(e.cash_prize) + "</span>" : "—")
-            : '<span style="color:var(--text-muted)">TBD</span>';
-          return (
-            "<tr>" +
-            '<td><span class="medal ' + medalClass + '">' + ordinal(i + 1) + "</span></td>" +
-            '<td><span class="team-name">' + esc(e.team_name) + "</span>" + chip + '<span class="manager-name">' + esc(e.manager_name) + "</span></td>" +
-            '<td class="num">' + esc(e.gw_points) + "</td>" +
-            '<td class="num tourney-pts">+' + fmtNum(e.tournament_points) + "</td>" +
-            '<td class="num">' + cashCell + "</td>" +
-            '<td class="num">' + esc(e.points_on_bench) + "</td>" +
-            "<td>" + capText + "</td>" +
-            "</tr>"
-          );
-        })
-        .join("");
-
-      var ff = gw.fun_facts || {};
-      var facts = [];
-      if (ff.best_player) {
-        facts.push({
-          label: "Star Performer",
-          value:
-            "<b>" + esc(ff.best_player.name) + "</b> — " + esc(ff.best_player.points) + " pts" +
-            (ff.best_player.captained ? " (captained)" : "") +
-            " for " + esc(ff.best_player.team),
-        });
-      }
-      if (ff.best_captain) {
-        facts.push({
-          label: "Best Captain Pick",
-          value: "<b>" + esc(ff.best_captain.name) + "</b> — " + esc(ff.best_captain.points) + " pts for " + esc(ff.best_captain.team),
-        });
-      }
-      if (ff.top_differential) {
-        facts.push({
-          label: "Top Differential",
-          value: "<b>" + esc(ff.top_differential.name) + "</b> — " + esc(ff.top_differential.points) + " pts, owned only by " + esc(ff.top_differential.team),
-        });
-      }
-      if (ff.most_popular_captain) {
-        facts.push({
-          label: "Most Popular Captain",
-          value: "<b>" + esc(ff.most_popular_captain.name) + "</b> — captained by " + esc(ff.most_popular_captain.count) + " of " + board.length + " managers",
-        });
-      }
-      if (ff.closest_margin) {
-        facts.push({
-          label: "Closest Margin",
-          value:
-            "<b>" + esc(ff.closest_margin.leader) + "</b> edged " + esc(ff.closest_margin.chaser) +
-            " by just " + esc(ff.closest_margin.gap) + " pt" + (ff.closest_margin.gap === 1 ? "" : "s"),
-        });
-      }
-      if (ff.worst_starter) {
-        facts.push({
-          label: "Biggest Bust",
-          value: "<b>" + esc(ff.worst_starter.name) + "</b> — " + esc(ff.worst_starter.points) + " pts for " + esc(ff.worst_starter.team),
-        });
-      }
-      if (ff.biggest_bench_waste) {
-        facts.push({
-          label: "Biggest Bench Waste",
-          value: "<b>" + esc(ff.biggest_bench_waste.team) + "</b> left " + esc(ff.biggest_bench_waste.points) + " pts on the bench",
-        });
-      }
-      if (ff.hits_taken && ff.hits_taken.length) {
-        facts.push({
-          label: "Transfer Hits Taken",
-          value: ff.hits_taken.map(function (h) { return "<b>" + esc(h.team) + "</b> (&minus;" + esc(h.cost) + ")"; }).join(", "),
-        });
-      }
-      var factsHtml = facts.length
-        ? '<div class="facts-row">' +
-          facts.map(function (f) { return '<div class="fact-chip"><div class="fact-label">' + esc(f.label) + '</div><div class="fact-value">' + f.value + "</div></div>"; }).join("") +
-          "</div>"
-        : "";
-
-      return (
-        '<div class="gw-panel" data-gwpanel="' + gw.gw + '"' + (isDefault ? "" : " hidden") + ">" +
-        '<div class="gw-panel-head"><span class="gw-num">Gameweek ' + gw.gw + "</span>" + statusHtml + "</div>" +
-        '<table class="gw-table"><thead><tr>' +
-        '<th>Rank</th><th>Team</th><th class="num">GW Pts</th><th class="num">Tournament</th><th class="num">Cash</th><th class="num">Bench</th><th>Captain</th>' +
-        "</tr></thead><tbody>" +
-        rows +
-        "</tbody></table>" +
-        factsHtml +
-        "</div>"
-      );
-    }
-
-    var mostRecentGw = gws[0].gw;
-    var chronological = gws.slice().reverse(); // GW1..GWn, left-to-right tab order
-    var tabsHtml =
-      '<div class="gw-tabs" role="tablist">' +
-      chronological
-        .map(function (gw) {
-          var dot = gw.is_live ? '<span class="gw-tab-dot"></span>' : "";
-          return (
-            '<button class="gw-tab-btn" data-gw="' + gw.gw + '" role="tab" aria-selected="' +
-            (gw.gw === mostRecentGw ? "true" : "false") + '">' + dot + "GW" + gw.gw + "</button>"
-          );
-        })
-        .join("") +
-      "</div>";
-
-    var panelsHtml = gws.map(function (gw) { return buildPanel(gw, gw.gw === mostRecentGw); }).join("");
-
-    mount.innerHTML = '<div class="gw-card">' + tabsHtml + '<div class="gw-panels">' + panelsHtml + "</div></div>";
-
-    function selectGw(n) {
-      mount.querySelectorAll(".gw-tab-btn").forEach(function (b) {
-        b.setAttribute("aria-selected", b.getAttribute("data-gw") === String(n) ? "true" : "false");
-      });
-      mount.querySelectorAll(".gw-panel").forEach(function (p) {
-        p.hidden = p.getAttribute("data-gwpanel") !== String(n);
-      });
-    }
-    mount.querySelectorAll(".gw-tab-btn").forEach(function (b) {
-      b.addEventListener("click", function () { selectGw(b.getAttribute("data-gw")); });
-    });
-  })();
-
-  // ---------- Rules & Prizes ----------
-  (function renderRules() {
-    var el = document.getElementById("rules-content");
-    var prizes = DATA.prizes || {};
-    var fplStandings = DATA.fpl_league_standings || [];
-    // Winners/cash are only ever credited for gameweeks that have actually
-    // finished (see fetch_data.py) - a still-live GW's leader is not a winner
-    // yet, so the "this gameweek's winners" callout looks at the most recent
-    // *finished* GW, not just the most recent one.
-    var latestFinishedGw = (DATA.gameweeks || []).filter(function (g) { return g.finished; })[0];
-
-    function medalEmoji(pos) {
-      return pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : "";
-    }
-
-    var lede =
-      '<div class="prize-lede">' +
-      '<div class="prize-lede-stat"><div class="prize-lede-value">' + board.length + '</div><div class="prize-lede-label">Players</div></div>' +
-      '<div class="prize-lede-stat"><div class="prize-lede-value">' + fmtRM(prizes.season_entry_per_player) + '</div><div class="prize-lede-label">Season Entry Each</div></div>' +
-      '<div class="prize-lede-stat"><div class="prize-lede-value">' + fmtRM(prizes.weekly_pot_per_player) + '</div><div class="prize-lede-label">Weekly Pot Each / GW</div></div>' +
-      '<div class="prize-lede-stat"><div class="prize-lede-value total">' + fmtRM(prizes.total_season_prize_money) + '</div><div class="prize-lede-label">Total Season Prize Money</div></div>' +
-      "</div>";
-
-    var scoring = DATA.scoring_table || {};
-    var scoringRows = Object.keys(scoring)
-      .map(function (k) {
-        return (
-          '<div class="scoring-row"><span class="scoring-rank">' +
-          esc(k) +
-          '</span><span class="scoring-pts">' +
-          esc(scoring[k]) +
-          " pt" + (scoring[k] === 1 ? "" : "s") +
-          "</span></div>"
-        );
-      })
-      .join("");
-    var scoringCard =
-      '<div class="scoring-card" style="margin-top:14px"><h3>Weekly Scoring — Points by Position</h3>' + scoringRows + "</div>";
-
-    function liveRows(standings, amountKey) {
-      return standings
-        .filter(function (s) { return s.position <= 3; })
-        .map(function (s) {
-          return (
-            '<div class="prize-live-row"><span class="who">' + medalEmoji(s.position) + " " + esc(s.team_name) +
-            ' <span class="m">' + esc(s.manager_name) + "</span></span><span class=\"amt\">" + fmtRM(s[amountKey]) + "</span></div>"
-          );
-        })
-        .join("");
-    }
-
-    var fplCard =
-      '<div class="prize-card">' +
-      '<div class="prize-card-title">🏆 FPL League</div>' +
-      '<div class="prize-card-sub">Based on total FPL points after GW38</div>' +
-      '<div class="prize-row"><span>🥇 Champion</span><span class="amt">' + fmtRM(prizes.fpl_league_prizes[0]) + "</span></div>" +
-      '<div class="prize-row"><span>🥈 Runner-Up</span><span class="amt">' + fmtRM(prizes.fpl_league_prizes[1]) + "</span></div>" +
-      '<div class="prize-pool-total"><span>Prize Pool</span><span>' + fmtRM(prizes.fpl_league_pool) + "</span></div>" +
-      '<div class="prize-live"><div class="prize-live-label">Current Pace</div>' + liveRows(fplStandings, "prize") + "</div>" +
-      "</div>";
-
-    var weeklyLiveRows = latestFinishedGw
-      ? latestFinishedGw.entries
-          .filter(function (e) { return e.cash_prize > 0; })
-          .map(function (e) {
-            return (
-              '<div class="prize-live-row"><span class="who">' + esc(e.team_name) +
-              ' <span class="m">GW' + latestFinishedGw.gw + "</span></span><span class=\"amt\">" + fmtRM(e.cash_prize) + "</span></div>"
-            );
-          })
-          .join("")
-      : '<div class="prize-live-row"><span class="who m">No gameweek finished yet</span></div>';
-
-    var weeklyCard =
-      '<div class="prize-card">' +
-      '<div class="prize-card-title">⚡ Weekly Prizes</div>' +
-      '<div class="prize-card-sub">RM' + esc(prizes.weekly_pool_per_gw) + ' collected every gameweek</div>' +
-      '<div class="prize-row"><span>🥇 Highest GW Score</span><span class="amt">' + fmtRM(prizes.weekly_prizes[0]) + "</span></div>" +
-      '<div class="prize-row"><span>🥈 2nd Highest GW Score</span><span class="amt">' + fmtRM(prizes.weekly_prizes[1]) + "</span></div>" +
-      '<div class="prize-row"><span>🏦 To F1 Championship Pool</span><span class="amt">' + fmtRM(prizes.f1_pool_contribution_per_gw) + "</span></div>" +
-      '<div class="prize-pool-total"><span>Over 38 GWs</span><span>' + fmtRM(prizes.weekly_cash_pool_total) + " paid</span></div>" +
-      '<div class="prize-live"><div class="prize-live-label">' +
-      (latestFinishedGw ? "GW" + latestFinishedGw.gw + " Winners" : "Winners") +
-      "</div>" + weeklyLiveRows + "</div>" +
-      "</div>";
-
-    var f1Card =
-      '<div class="prize-card">' +
-      '<div class="prize-card-title">🏎️ F1 Championship</div>' +
-      '<div class="prize-card-sub">Our own weekly points system — see Leaderboard tab</div>' +
-      '<div class="prize-row"><span>🥇 Champion</span><span class="amt">' + fmtRM(prizes.f1_championship_prizes[0]) + "</span></div>" +
-      '<div class="prize-row"><span>🥈 Runner-Up</span><span class="amt">' + fmtRM(prizes.f1_championship_prizes[1]) + "</span></div>" +
-      '<div class="prize-row"><span>🥉 Third Place</span><span class="amt">' + fmtRM(prizes.f1_championship_prizes[2]) + "</span></div>" +
-      '<div class="prize-pool-total"><span>Prize Pool</span><span>' + fmtRM(prizes.f1_championship_pool) + "</span></div>" +
-      '<div class="prize-live"><div class="prize-live-label">Current Standings</div>' + liveRows(board, "f1_prize") + "</div>" +
-      "</div>";
-
-    var breakdown =
-      '<div class="scoring-card" style="margin-top:4px">' +
-      "<h3>Total Prize Breakdown</h3>" +
-      '<table class="prize-breakdown-table"><tbody>' +
-      '<tr><td>🏆 FPL League</td><td class="amt">' + fmtRM(prizes.fpl_league_pool) + "</td></tr>" +
-      '<tr><td>🏎️ F1 Championship</td><td class="amt">' + fmtRM(prizes.f1_championship_pool) + "</td></tr>" +
-      '<tr><td>⚡ Weekly Cash Prizes</td><td class="amt">' + fmtRM(prizes.weekly_cash_pool_total) + "</td></tr>" +
-      '<tr><td>🔥 Total</td><td class="amt">' + fmtRM(prizes.total_season_prize_money) + "</td></tr>" +
-      "</tbody></table></div>";
-
-    var tagline =
-      '<div class="prize-tagline">Same FPL teams.<br />Three different ways to fight for money.<br /><br />' +
-      "Every Gameweek matters. Even if your overall season is gone, there&rsquo;s still weekly money and the F1 Championship to fight for. 😂⚽<br /><br />" +
-      "<strong>May the best manager win. 🏆</strong></div>";
-
-    el.innerHTML = lede + scoringCard + '<div class="prize-grid">' + fplCard + weeklyCard + f1Card + "</div>" + breakdown + tagline;
-  })();
-
-  // ---------- Tabs ----------
-  (function setupTabs() {
-    var btns = document.querySelectorAll(".tab-btn");
-    function select(name) {
-      btns.forEach(function (b) {
-        b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
-      });
-      document.getElementById("panel-leaderboard").hidden = name !== "leaderboard";
-      document.getElementById("panel-rules").hidden = name !== "rules";
-      if (window.history && history.replaceState) history.replaceState(null, "", "#" + name);
-    }
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () { select(b.getAttribute("data-tab")); });
-    });
-    select(location.hash === "#rules" ? "rules" : "leaderboard");
-  })();
-})();
+// ---------- Tabs (#rules routes to the prizes view) ----------
+function view(name) {
+  $("view-board").hidden = name !== "board";
+  $("view-rules").hidden = name !== "rules";
+  $("tab-board").setAttribute("aria-selected", String(name === "board"));
+  $("tab-rules").setAttribute("aria-selected", String(name === "rules"));
+  if (name === "board") drawRace();
+}
+$("tab-board").addEventListener("click", () => { history.replaceState(null, "", location.pathname); view("board"); });
+$("tab-rules").addEventListener("click", () => { location.hash = "rules"; });
+addEventListener("hashchange", () => view(location.hash === "#rules" ? "rules" : "board"));
+view(location.hash === "#rules" ? "rules" : "board");
+}
 </script>
+</body>
+</html>

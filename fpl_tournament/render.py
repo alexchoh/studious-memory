@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Injects data.json into template.html to produce the final dashboard.html
-that gets published as the shareable Artifact."""
+that GitHub Actions publishes to GitHub Pages."""
+import html
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(HERE, "data.json")
+EXTRAS_PATH = os.path.join(HERE, "extras.json")
 TEMPLATE_PATH = os.path.join(HERE, "template.html")
 OUT_PATH = os.path.join(HERE, "dashboard.html")
 
@@ -14,15 +16,25 @@ def main():
     with open(DATA_PATH) as f:
         data = json.load(f)
 
-    raw_json = json.dumps(data)
-    # Prevent a premature </script> close if any team/player name ever contained it.
-    safe_json = raw_json.replace("</script", "<\\/script")
+    # extras.json (news, deadlines, player form) is optional: the page shows
+    # empty states for those sections if fetch_extras.py failed.
+    try:
+        with open(EXTRAS_PATH) as f:
+            extras = json.load(f)
+    except (OSError, ValueError):
+        extras = {}
+
+    # Prevent a premature </script> close if any name or headline contained it.
+    def safe(obj):
+        return json.dumps(obj).replace("</", "<\\/")
+
+    safe_json = safe(data)
 
     with open(TEMPLATE_PATH) as f:
         tpl = f.read()
 
-    title = data["league_name"]
-    out = tpl.replace("__FPL_DATA_JSON__", safe_json).replace("__PAGE_TITLE__", title)
+    title = html.escape(data["league_name"])
+    out = tpl.replace("__FPL_EXTRAS_JSON__", safe(extras)).replace("__FPL_DATA_JSON__", safe_json).replace("__PAGE_TITLE__", title)
 
     with open(OUT_PATH, "w") as f:
         f.write(out)
