@@ -26,8 +26,6 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; fpl-league-dashboard)"}
 # FPL-focused feeds first, then general Premier League news as a fallback.
 NEWS_FEEDS = [
     ("Fantasy Football Scout", "https://www.fantasyfootballscout.co.uk/feed/"),
-    ("Fantasy Football Hub", "https://www.fantasyfootballhub.co.uk/feed"),
-    ("Fantasy Football Fix", "https://www.fantasyfootballfix.com/blog/feed/"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"),
 ]
 POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
