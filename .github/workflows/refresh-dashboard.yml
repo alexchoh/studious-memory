@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # for the keep-alive step below
   pages: write
   id-token: write
 
@@ -64,3 +65,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # GitHub disables `schedule` workflows in public repos after 60 days
+      # without repository activity (this happened on 2026-11-21). Workflow
+      # runs alone don't count, so re-enable this workflow via the API each
+      # run, which resets that inactivity timer without needing commits.
+      - name: Keep scheduled workflow alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/refresh-dashboard.yml/enable"
